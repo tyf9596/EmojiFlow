@@ -82,6 +82,13 @@ emoji-flow-Unity/
 - **底部 dock**：👣+5 Moves + 💡Hint（绿色数量角标=HintsLeft）；**失败面板**主行动改为整宽「👣 +5 Moves & keep going」，次要 ↻Try again。
 - ⚠️ **UI 不能挡棋盘输入**：`BoardInput.OnDown` 一旦 `EventSystem.IsPointerOverGameObject()` 为真就 return → 全屏 HUD 容器/装饰图必须 `raycastTarget=false`（`MkImg`/`MkCircle` 已默认关，`AddButton` 才开成可点）；否则透明全屏图会让整块棋盘点不动（2026-06-13 踩过）。
 
+### 发布 & Git（2026-06-21 新增）
+- 仓库已 `git init`（之前不是 git 仓库）。`.gitignore` 排除 `Library/`、`_reference-wechat/`(外部 clone)、`Unity_Project/`(误建空工程)、`_shots/`、`_design` 大体积包、`Assets/Screenshots/`。
+- 分支：**`main`**（开发，`DailyLocked=false`）/ **`release/v1.0`**（发布，`DailyLocked=true`）。两分支只差 `UIController` 一个常量；**改完功能记得同步 release**（merge/rebase）。无远程、未 push。
+- `UIController.DailyLocked`=true 时把未开发的 Daily 按钮置灰 + 🔒 角标、去红点。
+- 玩家初始状态默认正确：`unlocked` 默认 0（只开第 1 关）、`debugStartLevel=-1`；PlayerPrefs 设备本地、不随包发布（编辑器里测出的 unlocked 不进 build）。
+- PlayerSettings 已配：包名 **`com.ambro.emojiflow`**、竖屏锁定、Android targetSdk=35（IL2CPP/ARM64、minSdk23）。**仍需手动**：① Build Settings 切到 Android（现 Windows）；② 建上传 keystore + 开签名（密钥自管）；③ 出 **.aab**；④ 换 App 图标（现默认 Unity 图标）。
+
 ### 待办
 - 色盲模式接 BoardView（线色叠形状）、左手 dock 镜像、Daily/Booster 商店、关卡选择自动滚到当前关、Home 顶部音量图标做静音字形切换。
 
