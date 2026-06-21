@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&family=Nunito:wght@800;900&family=Baloo+2:wght@600;700&family=Manrope:wght@300;500;700&family=Noto+Emoji:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #E7E8EC; }
+  </style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; background: #E7E8EC; min-height: 100vh; padding: 56px 48px 80px; box-sizing: border-box">
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <div style="max-width: 1180px; margin-bottom: 44px">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #9A9DA9">EMOJI FLOW &middot; UI EXPLORATION 01</div>
+    <h1 style="margin: 12px 0 0; font-size: 34px; font-weight: 700; color: #1E2029; letter-spacing: -0.5px">Five art directions for the in-game screen</h1>
+    <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #5C5F6B; max-width: 760px; text-wrap: pretty">Every mockup renders the exact same mid-game state so the directions can be compared apples-to-apples: <strong>Level 42, 5&times;5</strong>, pairs &#128029;&#127855; and &#128273;&#128274; solved, &#128640;&rarr;&#127765; mid-drag, one wall cell, 3 of 14 moves used.</p>
+    <div style="margin-top: 20px; background: #FFFFFF; border-radius: 18px; padding: 20px 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px; max-width: 980px">
+      <div style="font-size: 13.5px; line-height: 1.55; color: #5C5F6B">&bull;&nbsp; System emoji stand in for OpenMoji sprites &mdash; final art swaps 1:1, so endpoint bases are designed to fit any color emoji.</div>
+      <div style="font-size: 13.5px; line-height: 1.55; color: #5C5F6B">&bull;&nbsp; Each direction defines its own: line treatment, endpoint base, wall style, type pairing, HUD and button language.</div>
+      <div style="font-size: 13.5px; line-height: 1.55; color: #5C5F6B">&bull;&nbsp; Solved pairs get a &#10003; badge; the drag head ring shows the active line color at the finger position.</div>
+      <div style="font-size: 13.5px; line-height: 1.55; color: #5C5F6B">&bull;&nbsp; Full-screen 390&times;844 play, no OS chrome. Moves is the pass constraint so it leads the HUD; pair dots + a thin fill bar carry level progress quietly.</div>
+    </div>
+  </div>
+
+  <!-- ===================== DIRECTIONS ROW ===================== -->
+  <div style="display: flex; flex-wrap: wrap; gap: 44px 36px; align-items: flex-start">
+
+    <!-- ============ A — NEON CIRCUIT ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">A</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Neon Circuit</h3>
+          <div style="margin-left: auto; display: flex; gap: 5px; align-items: center">
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FFB02E"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #22E0E0"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FF3D9A"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #A4F23C"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #9D7BFF"></div>
+          </div>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Flow&rsquo;s arcade DNA, refined. Near-black UI, electric glow lines, recessed dark tiles &mdash; emoji read like lit neon signs. Type: Space Grotesk.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="A — Neon Circuit" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: radial-gradient(130% 55% at 50% -8%, #182241 0%, #0A0E18 60%); font-family: 'Space Grotesk', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 10px 22px 0">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #121A2E; box-shadow: inset 0 0 0 1.5px #243054; display: flex; align-items: center; justify-content: center; color: #8E9AB8; font-size: 22px; padding-bottom: 2px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px">
+                <div style="font-size: 22px; font-weight: 700; color: #F2F5FF; letter-spacing: 1.5px">LEVEL 42</div>
+                <div style="font-size: 12px; font-weight: 500; color: #5E6A85; letter-spacing: 4px">5&times;5</div>
+              </div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #121A2E; box-shadow: inset 0 0 0 1.5px #243054; display: flex; align-items: center; justify-content: center; color: #8E9AB8; font-size: 18px">&#8635;</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px">
+              <div style="display: flex; align-items: baseline; gap: 10px">
+                <span style="font-size: 11px; letter-spacing: 3px; color: #5E6A85; font-weight: 500">MOVES</span>
+                <span style="font-size: 30px; font-weight: 700; color: #F2F5FF; line-height: 1">3<span style="font-size: 17px; color: #5E6A85; font-weight: 500"> / 14</span></span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 14px">
+                <div style="display: flex; gap: 6px">
+                  <div style="width: 9px; height: 9px; border-radius: 50%; background: #FFB02E"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; background: #22E0E0"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #FF3D9A66; box-sizing: border-box"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #A4F23C66; box-sizing: border-box"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #9D7BFF66; box-sizing: border-box"></div>
+                </div>
+                <div style="width: 96px; height: 4px; border-radius: 2px; background: #1B2440; overflow: hidden">
+                  <div style="width: 67%; height: 100%; background: #3E4F82"></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="width: 344px; height: 344px; position: relative; align-self: center">
+              <sc-for list="{{tilesNeon}}" as="t" hint-placeholder-count="25">
+                <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 12px; background: {{t.bg}}; box-shadow: {{t.sh}}"></div>
+              </sc-for>
+              <svg width="344" height="344" viewBox="0 0 344 344" style="position: absolute; left: 0; top: 0">
+                <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#FFB02E" stroke-width="30" stroke-opacity="0.16" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#FFB02E" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#22E0E0" stroke-width="30" stroke-opacity="0.16" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#22E0E0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="172,172 102,172 102,242" fill="none" stroke="#FF3D9A" stroke-width="30" stroke-opacity="0.20" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="172,172 102,172 102,242" fill="none" stroke="#FF3D9A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+              <sc-for list="{{epNeon}}" as="ep" hint-placeholder-count="10">
+                <div style="position: absolute; left: {{ep.x}}px; top: {{ep.y}}px; width: 56px; height: 56px; border-radius: 50%; background: {{ep.bg}}; box-shadow: {{ep.sh}}; display: flex; align-items: center; justify-content: center">
+                  <span style="font-size: 29px; line-height: 1">{{ep.e}}</span>
+                  <div style="position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: {{ep.c}}; display: {{ep.bd}}; align-items: center; justify-content: center; color: #0A0E18; font-size: 10px; font-weight: 700">&#10003;</div>
+                </div>
+              </sc-for>
+              <div style="position: absolute; left: 85px; top: 225px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #FF3D9A; background: rgba(255,61,154,0.15); box-shadow: 0 0 18px rgba(255,61,154,0.5); box-sizing: border-box"></div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; justify-content: center; gap: 14px; padding-bottom: 6px">
+              <div style="height: 52px; padding: 0 30px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px #2A3552; color: #8E9AB8; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 2px">&#8617; UNDO</div>
+              <div style="height: 52px; padding: 0 30px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px #22E0E0, 0 0 20px rgba(34,224,224,0.18); color: #22E0E0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 2px">&#10022; HINT &times;3</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 10px 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #2A3552"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ B — SOFT PAPER ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">B</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Soft Paper</h3>
+          <div style="margin-left: auto; display: flex; gap: 5px; align-items: center">
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FFAE3D"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #4E8DF5"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FF6B81"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #43BF8A"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #9C7BF2"></div>
+          </div>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Queens-style calm. Warm-white canvas, a floating board card, flat pastel pipes, white endpoint coins. The quietest UI &mdash; emoji carry all the color. Type: DM Sans.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="B — Soft Paper" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #F5F5FA; font-family: 'DM Sans', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 10px 22px 0">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 8px rgba(30,34,52,0.08); display: flex; align-items: center; justify-content: center; color: #555C70; font-size: 22px; padding-bottom: 2px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px">
+                <div style="font-size: 22px; font-weight: 700; color: #23273A">Level 42</div>
+                <div style="font-size: 13px; font-weight: 500; color: #9AA0B4">5&times;5</div>
+              </div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 8px rgba(30,34,52,0.08); display: flex; align-items: center; justify-content: center; color: #555C70; font-size: 18px">&#8635;</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 14px">
+              <div style="background: #FFFFFF; border-radius: 999px; padding: 8px 22px; box-shadow: 0 2px 8px rgba(30,34,52,0.08); display: flex; align-items: baseline; gap: 9px">
+                <span style="font-size: 12px; font-weight: 600; color: #9AA0B4; letter-spacing: 1px">MOVES</span>
+                <span style="font-size: 24px; font-weight: 700; color: #23273A; line-height: 1">3<span style="font-size: 15px; color: #9AA0B4; font-weight: 500"> / 14</span></span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px">
+                <div style="display: flex; gap: 6px">
+                  <div style="width: 9px; height: 9px; border-radius: 50%; background: #FFAE3D"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; background: #4E8DF5"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #FF6B8166; box-sizing: border-box"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #43BF8A66; box-sizing: border-box"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #9C7BF266; box-sizing: border-box"></div>
+                </div>
+                <div style="width: 96px; height: 4px; border-radius: 2px; background: #E2E4ED; overflow: hidden">
+                  <div style="width: 67%; height: 100%; background: #B9BECF"></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="background: #FFFFFF; border-radius: 28px; padding: 16px; align-self: center; box-shadow: 0 10px 30px rgba(30,34,60,0.08)">
+              <div style="width: 344px; height: 344px; position: relative">
+                <sc-for list="{{tilesFlat}}" as="t" hint-placeholder-count="25">
+                  <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 14px; background: {{t.bg}}; box-shadow: {{t.sh}}"></div>
+                </sc-for>
+                <svg width="344" height="344" viewBox="0 0 344 344" style="position: absolute; left: 0; top: 0">
+                  <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#FFAE3D" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#4E8DF5" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="172,172 102,172 102,242" fill="none" stroke="#FF6B81" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+                <sc-for list="{{epFlat}}" as="ep" hint-placeholder-count="10">
+                  <div style="position: absolute; left: {{ep.x}}px; top: {{ep.y}}px; width: 56px; height: 56px; border-radius: 50%; background: {{ep.bg}}; box-shadow: {{ep.sh}}; display: flex; align-items: center; justify-content: center">
+                    <span style="font-size: 29px; line-height: 1">{{ep.e}}</span>
+                    <div style="position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: {{ep.c}}; display: {{ep.bd}}; align-items: center; justify-content: center; color: #FFFFFF; font-size: 10px; font-weight: 700">&#10003;</div>
+                  </div>
+                </sc-for>
+                <div style="position: absolute; left: 85px; top: 225px; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #FF6B81; background: rgba(255,107,129,0.18); box-sizing: border-box"></div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; justify-content: center; gap: 14px; padding-bottom: 6px">
+              <div style="height: 52px; padding: 0 32px; border-radius: 999px; background: #ECEDF4; color: #555C70; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">&#8617; Undo</div>
+              <div style="height: 52px; padding: 0 32px; border-radius: 999px; background: #23273A; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">&#10022; Hint &middot; 3</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 10px 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #C9CCDA"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ C — CANDY TOY ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">C</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Candy Toy</h3>
+          <div style="margin-left: auto; display: flex; gap: 5px; align-items: center">
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FF9F2E"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #44A8F2"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FF6464"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #67C84A"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #B06CF0"></div>
+          </div>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Western casual (Unravel Master energy). Sunny sky over a cream play-board, outlined candy tubes, chunky 3D buttons, wooden crate walls. Type: Nunito Black.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="C — Candy Toy" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: linear-gradient(180deg, #AEE2FF 0%, #DFF3FF 48%, #FDEFD8 100%); font-family: 'Nunito', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 12px 22px 0">
+              <div style="width: 44px; height: 44px; border-radius: 16px; background: linear-gradient(180deg, #FFFFFF 0%, #DFF0FF 100%); box-shadow: 0 0 0 2px #2B82C8, 0 4px 0 #2B82C8; display: flex; align-items: center; justify-content: center; color: #2B82C8; font-size: 24px; font-weight: 900; padding-bottom: 3px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px">
+                <div style="background: linear-gradient(180deg, #FFC85C 0%, #FF9F2E 100%); border-radius: 999px; padding: 10px 28px; box-shadow: 0 0 0 2px #DD7E0E, 0 4px 0 #DD7E0E; font-size: 20px; font-weight: 900; color: #FFFFFF; text-shadow: 0 1.5px 0 #C96E0C; letter-spacing: 1px">LEVEL 42</div>
+                <div style="font-size: 12px; font-weight: 900; color: #4A7BA0; letter-spacing: 3px">5&times;5</div>
+              </div>
+              <div style="width: 44px; height: 44px; border-radius: 16px; background: linear-gradient(180deg, #FFFFFF 0%, #DFF0FF 100%); box-shadow: 0 0 0 2px #2B82C8, 0 4px 0 #2B82C8; display: flex; align-items: center; justify-content: center; color: #2B82C8; font-size: 19px; font-weight: 900">&#8635;</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 14px">
+              <div style="background: #FFFFFF; border-radius: 999px; padding: 8px 24px; box-shadow: 0 0 0 2px #E8D9B8, 0 3px 0 #E8D9B8; display: flex; align-items: baseline; gap: 9px">
+                <span style="font-size: 13px; font-weight: 900; color: #C9A86F; letter-spacing: 1px">MOVES</span>
+                <span style="font-size: 24px; font-weight: 900; color: #4A3818; line-height: 1">3<span style="font-size: 15px; color: #C9A86F"> / 14</span></span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px">
+                <div style="display: flex; gap: 6px">
+                  <div style="width: 10px; height: 10px; border-radius: 50%; background: #FF9F2E; box-shadow: 0 0 0 1.5px #FFFFFF"></div>
+                  <div style="width: 10px; height: 10px; border-radius: 50%; background: #44A8F2; box-shadow: 0 0 0 1.5px #FFFFFF"></div>
+                  <div style="width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.55); box-shadow: inset 0 0 0 1.5px #FF646488; box-sizing: border-box"></div>
+                  <div style="width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.55); box-shadow: inset 0 0 0 1.5px #67C84A88; box-sizing: border-box"></div>
+                  <div style="width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.55); box-shadow: inset 0 0 0 1.5px #B06CF088; box-sizing: border-box"></div>
+                </div>
+                <div style="width: 96px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.7); box-shadow: inset 0 0 0 1.5px #E8D9B8; overflow: hidden">
+                  <div style="width: 67%; height: 100%; background: #E9CD9C"></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="background: #FFF4DF; border-radius: 26px; padding: 16px; align-self: center; box-shadow: 0 0 0 3px #E9CD9C, 0 8px 0 #D9B879">
+              <div style="width: 344px; height: 344px; position: relative">
+                <sc-for list="{{tilesCandy}}" as="t" hint-placeholder-count="25">
+                  <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 14px; background: {{t.bg}}; box-shadow: {{t.sh}}"></div>
+                </sc-for>
+                <svg width="344" height="344" viewBox="0 0 344 344" style="position: absolute; left: 0; top: 0">
+                  <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#DD7E0E" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#FF9F2E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.40" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#2B82C8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#44A8F2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.40" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="172,172 102,172 102,242" fill="none" stroke="#DD4848" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="172,172 102,172 102,242" fill="none" stroke="#FF6464" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="172,172 102,172 102,242" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.40" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+                <sc-for list="{{epCandy}}" as="ep" hint-placeholder-count="10">
+                  <div style="position: absolute; left: {{ep.x}}px; top: {{ep.y}}px; width: 56px; height: 56px; border-radius: 18px; background: {{ep.bg}}; box-shadow: {{ep.sh}}; display: flex; align-items: center; justify-content: center">
+                    <span style="font-size: 28px; line-height: 1">{{ep.e}}</span>
+                    <div style="position: absolute; top: -6px; right: -6px; width: 19px; height: 19px; border-radius: 50%; background: {{ep.c}}; box-shadow: 0 0 0 2px #FFFFFF; display: {{ep.bd}}; align-items: center; justify-content: center; color: #FFFFFF; font-size: 10px; font-weight: 900">&#10003;</div>
+                  </div>
+                </sc-for>
+                <div style="position: absolute; left: 84px; top: 224px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #DD4848; background: rgba(255,255,255,0.4); box-sizing: border-box"></div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; justify-content: center; gap: 16px; padding-bottom: 8px">
+              <div style="height: 54px; padding: 0 30px; border-radius: 18px; background: linear-gradient(180deg, #8BE26B 0%, #67C84A 100%); box-shadow: 0 0 0 2px #4BA332, 0 4px 0 #4BA332; color: #FFFFFF; text-shadow: 0 1.5px 0 #3F8A2A; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 900; letter-spacing: 1px">&#8617; UNDO</div>
+              <div style="height: 54px; padding: 0 30px; border-radius: 18px; background: linear-gradient(180deg, #FFC85C 0%, #FF9F2E 100%); box-shadow: 0 0 0 2px #DD7E0E, 0 4px 0 #DD7E0E; color: #FFFFFF; text-shadow: 0 1.5px 0 #C96E0C; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 900; letter-spacing: 1px">&#10022; HINT &times;3</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 10px 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #C9A86F"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ D — WARM COZY ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">D</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Warm Cozy</h3>
+          <div style="margin-left: auto; display: flex; gap: 5px; align-items: center">
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #E3A93C"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #7C9EC9"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #E07A52"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #8FAE6E"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #B07BA6"></div>
+          </div>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">The brief&rsquo;s &ldquo;warm, friendly, healing&rdquo; direction. Oat-paper ground, muted earth palette, thick felt-yarn lines, tinted endpoint cushions. Type: Baloo 2.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="D — Warm Cozy" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #F7F0E1; font-family: 'Baloo 2', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 10px 22px 0">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 22px; padding-bottom: 2px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center">
+                <div style="font-size: 24px; font-weight: 700; color: #51422F; line-height: 1.1">Level 42</div>
+                <div style="font-size: 13px; font-weight: 600; color: #A6997E">5&times;5</div>
+              </div>
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 18px">&#8635;</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 12px">
+              <div style="display: flex; align-items: baseline; gap: 9px">
+                <span style="font-size: 13px; font-weight: 600; color: #A6997E; letter-spacing: 1px">Moves</span>
+                <span style="font-size: 28px; font-weight: 700; color: #51422F; line-height: 1">3<span style="font-size: 17px; color: #A6997E; font-weight: 600"> / 14</span></span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px">
+                <div style="display: flex; gap: 6px">
+                  <div style="width: 9px; height: 9px; border-radius: 50%; background: #E3A93C"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; background: #7C9EC9"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #E07A5288; box-sizing: border-box"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #8FAE6E88; box-sizing: border-box"></div>
+                  <div style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #B07BA688; box-sizing: border-box"></div>
+                </div>
+                <div style="width: 96px; height: 5px; border-radius: 3px; background: #E8DCC2; overflow: hidden">
+                  <div style="width: 67%; height: 100%; background: #C6B690"></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="background: #FCF6E8; border-radius: 26px; padding: 16px; align-self: center; box-shadow: inset 0 0 0 1.5px #EADFC4, 0 6px 18px rgba(120,100,60,0.10)">
+              <div style="width: 344px; height: 344px; position: relative">
+                <sc-for list="{{tilesCozy}}" as="t" hint-placeholder-count="25">
+                  <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 16px; background: {{t.bg}}; box-shadow: {{t.sh}}"></div>
+                </sc-for>
+                <svg width="344" height="344" viewBox="0 0 344 344" style="position: absolute; left: 0; top: 0">
+                  <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#E3A93C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#7C9EC9" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="172,172 102,172 102,242" fill="none" stroke="#E07A52" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+                <sc-for list="{{epCozy}}" as="ep" hint-placeholder-count="10">
+                  <div style="position: absolute; left: {{ep.x}}px; top: {{ep.y}}px; width: 56px; height: 56px; border-radius: 50%; background: {{ep.bg}}; box-shadow: {{ep.sh}}; display: flex; align-items: center; justify-content: center">
+                    <span style="font-size: 29px; line-height: 1">{{ep.e}}</span>
+                    <div style="position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: {{ep.c}}; display: {{ep.bd}}; align-items: center; justify-content: center; color: #FFF9EC; font-size: 10px; font-weight: 700">&#10003;</div>
+                  </div>
+                </sc-for>
+                <div style="position: absolute; left: 85px; top: 225px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #E07A52; background: rgba(224,122,82,0.15); box-sizing: border-box"></div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; justify-content: center; gap: 14px; padding-bottom: 6px">
+              <div style="height: 52px; padding: 0 32px; border-radius: 999px; background: #F0E7D2; color: #6B5B43; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">&#8617; Undo</div>
+              <div style="height: 52px; padding: 0 32px; border-radius: 999px; background: #E07A52; color: #FFF7EC; box-shadow: 0 4px 14px rgba(224,122,82,0.35); display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">&#10022; Hint &times;3</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 10px 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #D9CDB2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ E — STARLIGHT ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">E</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Starlight</h3>
+          <div style="margin-left: auto; display: flex; gap: 5px; align-items: center">
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FFD98E"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #9FD8FF"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #FFB3D1"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #A8F0C6"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #C9B8FF"></div>
+          </div>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Pairs as constellations. Ink-blue night, thin glowing threads with node stars at every turn, a whisper-quiet HUD. The most atmospheric, &ldquo;wind-down before bed&rdquo; take. Type: Manrope.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="E — Starlight" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: linear-gradient(180deg, #0B102A 0%, #131A3E 55%, #1A2150 100%); font-family: 'Manrope', sans-serif">
+            <sc-for list="{{stars}}" as="s" hint-placeholder-count="20">
+              <div style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; width: {{s.s}}px; height: {{s.s}}px; border-radius: 50%; background: #FFFFFF; opacity: {{s.o}}"></div>
+            </sc-for>
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 10px 22px 0; position: relative">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; color: #97A3CC; font-size: 22px; padding-bottom: 2px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px">
+                <div style="font-size: 17px; font-weight: 300; color: #D9E1F8; letter-spacing: 8px; padding-left: 8px">LEVEL 42</div>
+                <div style="font-size: 11px; font-weight: 500; color: #5F6A96; letter-spacing: 5px; padding-left: 5px">5&times;5</div>
+              </div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; color: #97A3CC; font-size: 18px">&#8635;</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 13px; margin-top: 16px; position: relative">
+              <div style="display: flex; align-items: baseline; gap: 12px">
+                <span style="font-size: 10px; letter-spacing: 4px; color: #5F6A96; font-weight: 500">MOVES</span>
+                <span style="font-size: 28px; font-weight: 300; color: #D9E1F8; letter-spacing: 1px; line-height: 1">3<span style="font-size: 16px; color: #5F6A96"> / 14</span></span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 14px">
+                <div style="display: flex; gap: 7px">
+                  <div style="width: 8px; height: 8px; border-radius: 50%; background: #FFD98E; box-shadow: 0 0 8px #FFD98E88"></div>
+                  <div style="width: 8px; height: 8px; border-radius: 50%; background: #9FD8FF; box-shadow: 0 0 8px #9FD8FF88"></div>
+                  <div style="width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px #FFB3D177; box-sizing: border-box"></div>
+                  <div style="width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px #A8F0C677; box-sizing: border-box"></div>
+                  <div style="width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px #C9B8FF77; box-sizing: border-box"></div>
+                </div>
+                <div style="width: 96px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.08); overflow: hidden">
+                  <div style="width: 67%; height: 100%; background: rgba(255,255,255,0.28)"></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="width: 344px; height: 344px; position: relative; align-self: center">
+              <sc-for list="{{tilesStar}}" as="t" hint-placeholder-count="25">
+                <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 10px; background: {{t.bg}}; box-shadow: {{t.sh}}"></div>
+              </sc-for>
+              <svg width="344" height="344" viewBox="0 0 344 344" style="position: absolute; left: 0; top: 0">
+                <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#FFD98E" stroke-width="16" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="32,32 102,32 172,32 172,102 102,102 32,102 32,172" fill="none" stroke="#FFD98E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#9FD8FF" stroke-width="16" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="242,32 312,32 312,102 242,102 242,172 312,172" fill="none" stroke="#9FD8FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="172,172 102,172 102,242" fill="none" stroke="#FFB3D1" stroke-width="16" stroke-opacity="0.26" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <polyline points="172,172 102,172 102,242" fill="none" stroke="#FFB3D1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="102" cy="32" r="4.5" fill="#FFD98E"></circle>
+                <circle cx="172" cy="32" r="4.5" fill="#FFD98E"></circle>
+                <circle cx="172" cy="102" r="4.5" fill="#FFD98E"></circle>
+                <circle cx="102" cy="102" r="4.5" fill="#FFD98E"></circle>
+                <circle cx="32" cy="102" r="4.5" fill="#FFD98E"></circle>
+                <circle cx="312" cy="32" r="4.5" fill="#9FD8FF"></circle>
+                <circle cx="312" cy="102" r="4.5" fill="#9FD8FF"></circle>
+                <circle cx="242" cy="102" r="4.5" fill="#9FD8FF"></circle>
+                <circle cx="242" cy="172" r="4.5" fill="#9FD8FF"></circle>
+                <circle cx="102" cy="172" r="4.5" fill="#FFB3D1"></circle>
+              </svg>
+              <sc-for list="{{epStar}}" as="ep" hint-placeholder-count="10">
+                <div style="position: absolute; left: {{ep.x}}px; top: {{ep.y}}px; width: 56px; height: 56px; border-radius: 50%; background: {{ep.bg}}; box-shadow: {{ep.sh}}; display: flex; align-items: center; justify-content: center">
+                  <span style="font-size: 29px; line-height: 1">{{ep.e}}</span>
+                  <div style="position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: {{ep.c}}; display: {{ep.bd}}; align-items: center; justify-content: center; color: #0B102A; font-size: 10px; font-weight: 700">&#10003;</div>
+                </div>
+              </sc-for>
+              <div style="position: absolute; left: 89px; top: 229px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #FFB3D1; background: rgba(255,179,209,0.12); box-shadow: 0 0 16px rgba(255,179,209,0.55); box-sizing: border-box"></div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; justify-content: center; gap: 14px; padding-bottom: 6px; position: relative">
+              <div style="height: 52px; padding: 0 30px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); color: #C9D4F2; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: 3px">&#8617; UNDO</div>
+              <div style="height: 52px; padding: 0 30px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(201,184,255,0.45), 0 0 18px rgba(201,184,255,0.15); color: #C9B8FF; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: 3px">&#10022; HINT 3</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 10px 0 12px; position: relative"><div style="width: 130px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.18)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== EMOJI ASSET STYLES ===================== -->
+  <div style="margin-top: 60px; max-width: 1480px">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #9A9DA9">EMOJI ASSET STYLES</div>
+    <h2 style="margin: 10px 0 0; font-size: 24px; font-weight: 700; color: #1E2029; letter-spacing: -0.3px">Six rendering treatments for the endpoint emoji</h2>
+    <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #5C5F6B; max-width: 760px; text-wrap: pretty">The boards above use platform-native emoji as placeholders. Rows 1&ndash;3 are real drop-in libraries (rendered live below); rows 4&ndash;6 are treatments that can wrap any library. Each card notes which direction it pairs with.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(380px, 466px)); gap: 22px; margin-top: 22px">
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #23252E">1 &middot; Platform native</h4>
+          <span style="margin-left: auto; font-size: 11.5px; font-weight: 500; color: #9A9DA9">fits: any direction</span>
+        </div>
+        <p style="margin: 6px 0 14px; font-size: 12.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">What the mockups above use. Familiar and free, but glyphs differ per OS and the glossy Apple style can fight a flat UI.</p>
+        <div style="display: flex; gap: 9px">
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><span style="font-size: 30px; line-height: 1">&#128029;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><span style="font-size: 30px; line-height: 1">&#127855;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><span style="font-size: 30px; line-height: 1">&#128273;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><span style="font-size: 30px; line-height: 1">&#128640;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><span style="font-size: 30px; line-height: 1">&#128054;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><span style="font-size: 30px; line-height: 1">&#128375;&#65039;</span></div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #23252E">2 &middot; OpenMoji color</h4>
+          <span style="background: #E8F2EA; color: #3E7D52; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; border-radius: 999px; padding: 3px 8px">IN BUILD</span>
+          <span style="margin-left: auto; font-size: 11.5px; font-weight: 500; color: #9A9DA9">fits: B &middot; C &middot; D</span>
+        </div>
+        <p style="margin: 6px 0 14px; font-size: 12.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Current pick in the Unity build. Flat fills with a consistent dark outline, identical on every device, 4,000+ glyphs, CC-BY-SA.</p>
+        <div style="display: flex; gap: 9px">
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F41D.svg" style="width: 40px; height: 40px" alt="bee"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F36F.svg" style="width: 40px; height: 40px" alt="honey"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F511.svg" style="width: 40px; height: 40px" alt="key"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F680.svg" style="width: 40px; height: 40px" alt="rocket"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F436.svg" style="width: 40px; height: 40px" alt="dog"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F577.svg" style="width: 40px; height: 40px" alt="spider"></div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #23252E">3 &middot; Twemoji flat</h4>
+          <span style="margin-left: auto; font-size: 11.5px; font-weight: 500; color: #9A9DA9">fits: B &middot; C</span>
+        </div>
+        <p style="margin: 6px 0 14px; font-size: 12.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Bolder shapes, heavier fills, no outline. Reads best at very small tile sizes (8&times;8 boards). Open source, CC-BY.</p>
+        <div style="display: flex; gap: 9px">
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f41d.svg" style="width: 32px; height: 32px" alt="bee"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f36f.svg" style="width: 32px; height: 32px" alt="honey"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f511.svg" style="width: 32px; height: 32px" alt="key"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f680.svg" style="width: 32px; height: 32px" alt="rocket"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f436.svg" style="width: 32px; height: 32px" alt="dog"></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #F1F2F7; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f577.svg" style="width: 32px; height: 32px" alt="spider"></div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #23252E">4 &middot; Mono, tinted to line color</h4>
+          <span style="margin-left: auto; font-size: 11.5px; font-weight: 500; color: #9A9DA9">fits: A &middot; E</span>
+        </div>
+        <p style="margin: 6px 0 14px; font-size: 12.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Single-color glyphs (Noto Emoji) dyed to each pair&rsquo;s line color &mdash; endpoint and line become one continuous system. Very cohesive, but loses emoji&rsquo;s instant recognizability; best as a late-game or &ldquo;zen mode&rdquo; skin.</p>
+        <div style="display: flex; gap: 9px">
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #131A3E; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Noto Emoji', sans-serif; font-size: 28px; line-height: 1; font-weight: 600; color: #FFB02E">&#128029;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #131A3E; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Noto Emoji', sans-serif; font-size: 28px; line-height: 1; font-weight: 600; color: #FFB02E">&#127855;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #131A3E; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Noto Emoji', sans-serif; font-size: 28px; line-height: 1; font-weight: 600; color: #22E0E0">&#128273;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #131A3E; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Noto Emoji', sans-serif; font-size: 28px; line-height: 1; font-weight: 600; color: #FF3D9A">&#128640;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #131A3E; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Noto Emoji', sans-serif; font-size: 28px; line-height: 1; font-weight: 600; color: #A4F23C">&#128054;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #131A3E; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Noto Emoji', sans-serif; font-size: 28px; line-height: 1; font-weight: 600; color: #9D7BFF">&#128375;</span></div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #23252E">5 &middot; Sticker die-cut</h4>
+          <span style="margin-left: auto; font-size: 11.5px; font-weight: 500; color: #9A9DA9">fits: C &middot; D</span>
+        </div>
+        <p style="margin: 6px 0 14px; font-size: 12.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">A white cut-out border wrapped around any emoji set &mdash; endpoints feel like toy stickers pressed onto the board. One shader in Unity, works with all libraries above.</p>
+        <div style="display: flex; gap: 9px">
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #FFE7C7; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF)">&#128029;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #FFEFD6; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF)">&#127855;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #D6ECFF; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF)">&#128273;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #FFDCDC; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF)">&#128640;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #DFF5D0; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF)">&#128054;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #EFDFFC; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF)">&#128375;&#65039;</span></div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #23252E">6 &middot; Neon halo</h4>
+          <span style="margin-left: auto; font-size: 11.5px; font-weight: 500; color: #9A9DA9">fits: A &middot; E</span>
+        </div>
+        <p style="margin: 6px 0 14px; font-size: 12.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Full-color emoji with a soft glow dyed to the pair&rsquo;s line color, on a near-black base. Keeps recognizability and ties endpoint to line &mdash; the best of 1 and 4 for the dark directions.</p>
+        <div style="display: flex; gap: 9px">
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #0D1322; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 7px #FFB02E)">&#128029;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #0D1322; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 7px #FFB02E)">&#127855;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #0D1322; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 7px #22E0E0)">&#128273;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #0D1322; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 7px #FF3D9A)">&#128640;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #0D1322; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 7px #A4F23C)">&#128054;</span></div>
+          <div style="width: 54px; height: 54px; border-radius: 16px; background: #0D1322; display: flex; align-items: center; justify-content: center"><span style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 7px #9D7BFF)">&#128375;&#65039;</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== NEXT STEPS ===================== -->
+  <div style="margin-top: 52px; max-width: 980px; background: #FFFFFF; border-radius: 18px; padding: 22px 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #9A9DA9; margin-bottom: 10px">NEXT STEPS</div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 14px; line-height: 1.55; color: #444752">1. Pick a direction &mdash; or a mix (e.g. layout of B + palette of D); I&rsquo;ll fold your notes into a v2.</div>
+      <div style="font-size: 14px; line-height: 1.55; color: #444752">2. I extend the winner to the win / fail panels and the level-select screen as a full set.</div>
+      <div style="font-size: 14px; line-height: 1.55; color: #444752">3. Then: an interactive drag demo, a 15-line color-blind-safe palette for 8&times;8 levels, and a motion spec for feedback &amp; celebration.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    // ---- shared board geometry: 5x5, 70px pitch, 64px tiles, wall at (col 2, row 3) ----
+    const tiles = [];
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        tiles.push({ x: c * 70, y: r * 70, wall: c === 2 && r === 3 });
+      }
+    }
+    const mkTiles = (norm, wall) => tiles.map(t => ({
+      x: t.x, y: t.y,
+      bg: t.wall ? wall.bg : norm.bg,
+      sh: t.wall ? wall.sh : norm.sh
+    }));
+
+    // ---- line palettes (pair index: 0 bee/honey, 1 key/lock, 2 rocket/moon, 3 dog/bone, 4 spider/web) ----
+    const PAL = {
+      neon:       ['#FFB02E', '#22E0E0', '#FF3D9A', '#A4F23C', '#9D7BFF'],
+      flat:       ['#FFAE3D', '#4E8DF5', '#FF6B81', '#43BF8A', '#9C7BF2'],
+      candy:      ['#FF9F2E', '#44A8F2', '#FF6464', '#67C84A', '#B06CF0'],
+      candyShade: ['#DD7E0E', '#2B82C8', '#DD4848', '#4BA332', '#8E4CD0'],
+      candyTint:  ['#FFE7C7', '#D6ECFF', '#FFDCDC', '#DFF5D0', '#EFDFFC'],
+      cozy:       ['#E3A93C', '#7C9EC9', '#E07A52', '#8FAE6E', '#B07BA6'],
+      cozyTint:   ['#F9EFD9', '#E8EDF4', '#F9E5DC', '#EDF0E0', '#F2E7F0'],
+      star:       ['#FFD98E', '#9FD8FF', '#FFB3D1', '#A8F0C6', '#C9B8FF']
+    };
+
+    // ---- endpoints: same puzzle state in every direction ----
+    const EP = [
+      { e: '\u{1F41D}', cx: 32,  cy: 32,  p: 0, done: true },            // bee
+      { e: '\u{1F36F}', cx: 32,  cy: 172, p: 0, done: true },            // honey
+      { e: '\u{1F511}', cx: 242, cy: 32,  p: 1, done: true },            // key
+      { e: '\u{1F512}', cx: 312, cy: 172, p: 1, done: true },            // lock
+      { e: '\u{1F680}', cx: 172, cy: 172, p: 2, done: false, act: true },// rocket (mid-drag)
+      { e: '\u{1F315}', cx: 32,  cy: 312, p: 2, done: false },           // moon
+      { e: '\u{1F436}', cx: 102, cy: 312, p: 3, done: false },           // dog
+      { e: '\u{1F9B4}', cx: 242, cy: 242, p: 3, done: false },           // bone
+      { e: '\u{1F577}\uFE0F', cx: 312, cy: 242, p: 4, done: false },     // spider
+      { e: '\u{1F578}\uFE0F', cx: 312, cy: 312, p: 4, done: false }      // web
+    ];
+    const mkEp = (fn) => EP.map(o => Object.assign(
+      { x: o.cx - 28, y: o.cy - 28, e: o.e, bd: o.done ? 'flex' : 'none' },
+      fn(o)
+    ));
+
+    const epNeon = mkEp(o => {
+      const c = PAL.neon[o.p];
+      return { c, bg: '#0D1322', sh: o.done || o.act
+        ? '0 0 0 2.5px ' + c + ', 0 0 22px ' + c + '88'
+        : '0 0 0 2px ' + c + ', 0 0 12px ' + c + '44' };
+    });
+    const epFlat = mkEp(o => {
+      const c = PAL.flat[o.p];
+      return { c, bg: '#FFFFFF', sh: '0 0 0 3px ' + c + ', 0 4px 12px rgba(24,28,45,0.10)' };
+    });
+    const epCandy = mkEp(o => {
+      const c = PAL.candy[o.p], s = PAL.candyShade[o.p];
+      return { c, bg: 'linear-gradient(180deg, #FFFFFF 0%, ' + PAL.candyTint[o.p] + ' 100%)',
+        sh: '0 0 0 2px ' + s + ', 0 4px 0 ' + s };
+    });
+    const epCozy = mkEp(o => {
+      const c = PAL.cozy[o.p];
+      return { c, bg: PAL.cozyTint[o.p], sh: o.done || o.act
+        ? '0 0 0 4px ' + c
+        : '0 0 0 3px ' + c + 'AA' };
+    });
+    const epStar = mkEp(o => {
+      const c = PAL.star[o.p];
+      return { c, bg: '#10173A', sh: o.done || o.act
+        ? '0 0 0 1.5px ' + c + ', 0 0 20px ' + c + 'AA'
+        : '0 0 0 1.5px ' + c + '77, 0 0 10px ' + c + '33' };
+    });
+
+    // ---- star field for direction E ----
+    const stars = [
+      { x: 30, y: 95, s: 3, o: 0.8 },  { x: 120, y: 48, s: 2, o: 0.5 },
+      { x: 298, y: 76, s: 3, o: 0.7 }, { x: 206, y: 128, s: 2, o: 0.4 },
+      { x: 352, y: 170, s: 2, o: 0.6 },{ x: 46, y: 212, s: 2, o: 0.5 },
+      { x: 336, y: 286, s: 3, o: 0.7 },{ x: 84, y: 566, s: 2, o: 0.5 },
+      { x: 284, y: 606, s: 3, o: 0.6 },{ x: 152, y: 646, s: 2, o: 0.4 },
+      { x: 344, y: 684, s: 2, o: 0.7 },{ x: 32, y: 702, s: 3, o: 0.5 },
+      { x: 194, y: 744, s: 2, o: 0.5 },{ x: 252, y: 64, s: 2, o: 0.5 },
+      { x: 64, y: 148, s: 2, o: 0.6 }, { x: 312, y: 206, s: 2, o: 0.35 },
+      { x: 142, y: 584, s: 3, o: 0.55 },{ x: 232, y: 706, s: 2, o: 0.45 },
+      { x: 22, y: 626, s: 2, o: 0.4 }, { x: 362, y: 526, s: 2, o: 0.5 }
+    ];
+
+    return {
+      tilesNeon:  mkTiles({ bg: '#161D30', sh: 'inset 0 0 0 1px #232D49' },
+                          { bg: '#05070D', sh: 'inset 0 0 0 1px #0D1220' }),
+      tilesFlat:  mkTiles({ bg: '#F1F2F7', sh: 'none' },
+                          { bg: '#D9DBE6', sh: 'inset 0 1px 3px rgba(35,40,60,0.10)' }),
+      tilesCandy: mkTiles({ bg: '#FFFDF6', sh: 'inset 0 0 0 2px #F2E3C4, inset 0 -3px 0 #F4EAD2' },
+                          { bg: '#C98A4B', sh: 'inset 0 0 0 2px #A96B30, inset 0 3px 0 #DDA365' }),
+      tilesCozy:  mkTiles({ bg: '#F0E7D2', sh: 'inset 0 0 0 1px #E4D8BD' },
+                          { bg: '#E0D2B6', sh: 'inset 0 0 0 2px #C5B190' }),
+      tilesStar:  mkTiles({ bg: 'rgba(255,255,255,0.045)', sh: 'inset 0 0 0 1px rgba(255,255,255,0.07)' },
+                          { bg: 'rgba(3,6,18,0.72)', sh: 'inset 0 0 0 1px rgba(255,255,255,0.03)' }),
+      epNeon, epFlat, epCandy, epCozy, epStar,
+      stars
+    };
+  }
+}
+</script>
+</body>
+</html>

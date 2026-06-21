@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #E7E8EC; }
+  </style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; background: #E7E8EC; min-height: 100vh; padding: 56px 48px 80px; box-sizing: border-box">
+
+  <!-- ===================== HEADER ===================== -->
+  <div style="max-width: 1180px; margin-bottom: 44px">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #9A9DA9">EMOJI FLOW &middot; UI EXPLORATION 04 &middot; HOME + ONBOARDING</div>
+    <h1 style="margin: 12px 0 0; font-size: 34px; font-weight: 700; color: #1E2029; letter-spacing: -0.5px">Home screen &amp; the first three guided levels</h1>
+    <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #5C5F6B; max-width: 820px; text-wrap: pretty">Same Warm Cozy system as v2. The onboarding teaches one rule at a time on tiny boards, with a coach bubble + a finger hint and no move limit &mdash; <strong>L1 connect</strong> &rarr; <strong>L2 fill every tile</strong> &rarr; <strong>L3 lines can&rsquo;t cross</strong>. <a href="Emoji Flow — Cozy v2 Screens.dc.html" style="color: #5C5F6B">Back to the v2 screens &rsaquo;</a></p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 44px 36px; align-items: flex-start">
+
+    <!-- ============ HOME ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">0</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Home</h3>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">A calm landing: a woven-yarn wordmark, one obvious Continue, and quiet secondary routes. The terracotta button is the only saturated thing on screen.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="0 — Home" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #F7F0E1; font-family: 'Baloo 2', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 24px 0">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/2699.svg" style="width: 24px; height: 24px; filter: grayscale(0.4)" alt="settings"></div>
+              <div style="display: flex; align-items: center; gap: 7px; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; border-radius: 999px; padding: 8px 16px"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/2B50.svg" style="width: 20px; height: 20px" alt=""><span style="font-size: 16px; font-weight: 700; color: #51422F">1,240</span></div>
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F50A.svg" style="width: 24px; height: 24px" alt="sound"></div>
+            </div>
+
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px">
+              <div style="font-size: 52px; font-weight: 700; color: #51422F; line-height: 1; letter-spacing: -0.5px">Emoji Flow</div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; color: #A6997E; margin-top: 10px; letter-spacing: 0.3px">Link what belongs together</div>
+
+              <div style="margin-top: 34px; width: 300px; height: 200px; background: #FCF6E8; border-radius: 28px; box-shadow: inset 0 0 0 1.5px #EADFC4, 0 8px 22px rgba(120,100,60,0.10); position: relative">
+                <svg width="280" height="190" viewBox="0 0 280 190" style="position: absolute; left: 10px; top: 5px">
+                  <path d="M44,46 C120,2 168,96 236,40" fill="none" stroke="#E3A93C" stroke-width="11" stroke-linecap="round"></path>
+                  <path d="M60,150 C120,120 168,182 232,150" fill="none" stroke="#8FAE6E" stroke-width="11" stroke-linecap="round"></path>
+                  <circle cx="140" cy="55" r="4" fill="#E3A93C"></circle>
+                  <circle cx="146" cy="150" r="4" fill="#8FAE6E"></circle>
+                </svg>
+                <div style="position: absolute; left: 17px; top: 19px; width: 54px; height: 54px; border-radius: 50%; background: #F9EFD9; box-shadow: 0 0 0 3.5px #E3A93C; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F41D.svg" style="width: 34px; height: 34px" alt=""></div>
+                <div style="position: absolute; left: 209px; top: 13px; width: 54px; height: 54px; border-radius: 50%; background: #F9EFD9; box-shadow: 0 0 0 3.5px #E3A93C; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F36F.svg" style="width: 34px; height: 34px" alt=""></div>
+                <div style="position: absolute; left: 33px; top: 123px; width: 54px; height: 54px; border-radius: 50%; background: #EDF0E0; box-shadow: 0 0 0 3.5px #8FAE6E; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F436.svg" style="width: 34px; height: 34px" alt=""></div>
+                <div style="position: absolute; left: 205px; top: 123px; width: 54px; height: 54px; border-radius: 50%; background: #EDF0E0; box-shadow: 0 0 0 3.5px #8FAE6E; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F9B4.svg" style="width: 34px; height: 34px" alt=""></div>
+              </div>
+            </div>
+
+            <div style="padding: 0 30px 16px; display: flex; flex-direction: column; gap: 12px">
+              <div style="height: 70px; border-radius: 22px; background: #E07A52; box-shadow: 0 6px 18px rgba(224,122,82,0.40); display: flex; align-items: center; justify-content: center; gap: 12px; color: #FFF7EC">
+                <span style="font-size: 22px">&#9654;</span>
+                <div style="display: flex; flex-direction: column; line-height: 1.05">
+                  <span style="font-size: 22px; font-weight: 700">Continue</span>
+                  <span style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; opacity: 0.9">Level 42</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 12px">
+                <div style="flex: 1; height: 56px; border-radius: 18px; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; gap: 8px; color: #6B5B43; font-size: 16px; font-weight: 700"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F5FA.svg" style="width: 22px; height: 22px" alt="">Levels</div>
+                <div style="flex: 1; height: 56px; border-radius: 18px; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; gap: 8px; color: #6B5B43; font-size: 16px; font-weight: 700; position: relative"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F381.svg" style="width: 22px; height: 22px" alt="">Daily<div style="position: absolute; top: -5px; right: 14px; width: 11px; height: 11px; border-radius: 50%; background: #E07A52; box-shadow: 0 0 0 2px #F7F0E1"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 0 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #D9CDB2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ LEVEL 1 — CONNECT ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">1</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Lesson 1 &middot; Connect</h3>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">One pair on a 3&times;3, no move limit. A coach bubble + a finger and a dashed hint path show the single action: drag from one emoji to its match.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="1 — Lesson Connect" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #F7F0E1; font-family: 'Baloo 2', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 10px 22px 0">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 22px; padding-bottom: 2px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center">
+                <div style="font-size: 24px; font-weight: 700; color: #51422F; line-height: 1.1">Level 1</div>
+                <div style="font-size: 13px; font-weight: 600; color: #A6997E">3&times;3</div>
+              </div>
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 18px">&#8635;</div>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 14px">
+              <div style="background: #FCF0D8; box-shadow: inset 0 0 0 1.5px #EAD6A8; border-radius: 999px; padding: 8px 18px; display: flex; align-items: center; gap: 8px"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F4A1.svg" style="width: 20px; height: 20px" alt=""><span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #8A6B2E">Lesson 1 of 3</span></div>
+            </div>
+            <div style="flex: 1"></div>
+
+            <div style="align-self: center; margin-bottom: 14px; max-width: 280px; position: relative">
+              <div style="background: #FFF9EC; box-shadow: 0 6px 18px rgba(120,100,60,0.16); border-radius: 20px; padding: 14px 20px; text-align: center"><div style="font-size: 19px; font-weight: 700; color: #51422F; line-height: 1.25">Drag from the bee to its honey</div></div>
+              <div style="position: absolute; bottom: -7px; left: 50%; margin-left: -8px; width: 16px; height: 16px; background: #FFF9EC; transform: rotate(45deg)"></div>
+            </div>
+
+            <div style="background: #FCF6E8; border-radius: 26px; padding: 18px; align-self: center; box-shadow: inset 0 0 0 1.5px #EADFC4, 0 6px 18px rgba(120,100,60,0.10)">
+              <div style="width: 240px; height: 240px; position: relative">
+                <sc-for list="{{tiles3}}" as="t" hint-placeholder-count="9">
+                  <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 16px; background: #F0E7D2; box-shadow: inset 0 0 0 1px #E4D8BD"></div>
+                </sc-for>
+                <svg width="240" height="240" viewBox="0 0 240 240" style="position: absolute; left: 0; top: 0">
+                  <polyline points="32,32 120,32 208,32 208,120 120,120" fill="none" stroke="#E3A93C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="120,120 32,120 32,208 120,208 208,208" fill="none" stroke="#E3A93C" stroke-width="6" stroke-opacity="0.55" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+                <div style="position: absolute; left: 4px; top: 4px; width: 56px; height: 56px; border-radius: 50%; background: #F9EFD9; box-shadow: 0 0 0 3.5px #E3A93C, 0 0 18px rgba(227,169,60,0.55); display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F41D.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 180px; top: 180px; width: 56px; height: 56px; border-radius: 50%; background: #F7EFDC; box-shadow: 0 0 0 2.5px #E0D3B6; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F36F.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 104px; top: 104px; width: 32px; height: 32px; border-radius: 50%; background: rgba(81,66,47,0.22); box-shadow: 0 0 0 6px rgba(81,66,47,0.10); display: flex; align-items: center; justify-content: center"><div style="width: 14px; height: 14px; border-radius: 50%; background: rgba(81,66,47,0.5)"></div></div>
+                <img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F446.svg" style="position: absolute; left: 130px; top: 128px; width: 40px; height: 40px; filter: drop-shadow(0 3px 4px rgba(80,60,30,0.3))" alt="">
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 8px">
+              <div style="height: 52px; padding: 0 36px; border-radius: 999px; background: #F0E7D2; color: #6B5B43; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">&#8617; Undo</div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #B3A789">Skip tutorial</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 4px 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #D9CDB2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ LEVEL 2 — FILL ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">2</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Lesson 2 &middot; Fill every tile</h3>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">Both pairs are connected but the middle row is empty &mdash; the new rule. Empty tiles pulse, the coach explains lines must detour to cover every cell.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="2 — Lesson Fill" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #F7F0E1; font-family: 'Baloo 2', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 10px 22px 0">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 22px; padding-bottom: 2px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center">
+                <div style="font-size: 24px; font-weight: 700; color: #51422F; line-height: 1.1">Level 2</div>
+                <div style="font-size: 13px; font-weight: 600; color: #A6997E">3&times;3</div>
+              </div>
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 18px">&#8635;</div>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 14px">
+              <div style="background: #FCF0D8; box-shadow: inset 0 0 0 1.5px #EAD6A8; border-radius: 999px; padding: 8px 18px; display: flex; align-items: center; gap: 8px"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F4A1.svg" style="width: 20px; height: 20px" alt=""><span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #8A6B2E">Lesson 2 of 3</span></div>
+            </div>
+            <div style="flex: 1"></div>
+
+            <div style="align-self: center; margin-bottom: 14px; max-width: 290px; position: relative">
+              <div style="background: #FFF9EC; box-shadow: 0 6px 18px rgba(120,100,60,0.16); border-radius: 20px; padding: 14px 20px; text-align: center"><div style="font-size: 19px; font-weight: 700; color: #51422F; line-height: 1.25">Every tile must be filled &mdash; reroute a line through the gaps</div></div>
+              <div style="position: absolute; bottom: -7px; left: 50%; margin-left: -8px; width: 16px; height: 16px; background: #FFF9EC; transform: rotate(45deg)"></div>
+            </div>
+
+            <div style="background: #FCF6E8; border-radius: 26px; padding: 18px; align-self: center; box-shadow: inset 0 0 0 1.5px #EADFC4, 0 6px 18px rgba(120,100,60,0.10)">
+              <div style="width: 240px; height: 240px; position: relative">
+                <sc-for list="{{tiles3}}" as="t" hint-placeholder-count="9">
+                  <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 16px; background: #F0E7D2; box-shadow: inset 0 0 0 1px #E4D8BD"></div>
+                </sc-for>
+                <sc-for list="{{empties2}}" as="e" hint-placeholder-count="3">
+                  <div style="position: absolute; left: {{e.x}}px; top: {{e.y}}px; width: 64px; height: 64px; border-radius: 16px; box-shadow: inset 0 0 0 3px #C96B6B; box-sizing: border-box"></div>
+                </sc-for>
+                <svg width="240" height="240" viewBox="0 0 240 240" style="position: absolute; left: 0; top: 0">
+                  <polyline points="32,32 120,32 208,32" fill="none" stroke="#E3A93C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="32,208 120,208 208,208" fill="none" stroke="#8FAE6E" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+                <div style="position: absolute; left: 4px; top: 4px; width: 56px; height: 56px; border-radius: 50%; background: #F9EFD9; box-shadow: 0 0 0 4px #E3A93C; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F41D.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 180px; top: 4px; width: 56px; height: 56px; border-radius: 50%; background: #F9EFD9; box-shadow: 0 0 0 4px #E3A93C; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F36F.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 4px; top: 180px; width: 56px; height: 56px; border-radius: 50%; background: #EDF0E0; box-shadow: 0 0 0 4px #8FAE6E; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F436.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 180px; top: 180px; width: 56px; height: 56px; border-radius: 50%; background: #EDF0E0; box-shadow: 0 0 0 4px #8FAE6E; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F9B4.svg" style="width: 38px; height: 38px" alt=""></div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 8px">
+              <div style="height: 52px; padding: 0 36px; border-radius: 999px; background: #F0E7D2; color: #6B5B43; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">&#8617; Undo</div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #B3A789">Skip tutorial</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 4px 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #D9CDB2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ LEVEL 3 — NO CROSSING ============ -->
+    <div style="width: 466px; display: flex; flex-direction: column; gap: 14px">
+      <div>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #9A9DA9">3</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #23252E">Lesson 3 &middot; Lines can&rsquo;t cross</h3>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #6E7280; text-wrap: pretty">4&times;4. The blue thread is laid; the rocket line tries to cross it and is blocked with a soft clay-red ✕. The coach reframes it as &ldquo;find another way&rdquo;, never a failure.</p>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05); display: flex; justify-content: center">
+        <div data-screen-label="3 — Lesson No Cross" style="background: #15151B; border-radius: 52px; padding: 11px; box-shadow: 0 24px 48px rgba(15,16,24,0.30)">
+          <div style="width: 390px; height: 844px; border-radius: 42px; overflow: hidden; position: relative; display: flex; flex-direction: column; background: #F7F0E1; font-family: 'Baloo 2', sans-serif">
+            <div style="height: 34px"></div>
+            <div style="display: flex; align-items: center; padding: 10px 22px 0">
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 22px; padding-bottom: 2px; box-sizing: border-box">&lsaquo;</div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center">
+                <div style="font-size: 24px; font-weight: 700; color: #51422F; line-height: 1.1">Level 3</div>
+                <div style="font-size: 13px; font-weight: 600; color: #A6997E">4&times;4</div>
+              </div>
+              <div style="width: 42px; height: 42px; border-radius: 50%; background: #FFF9EC; box-shadow: inset 0 0 0 1.5px #E5D9BE; display: flex; align-items: center; justify-content: center; color: #8A7A62; font-size: 18px">&#8635;</div>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 14px">
+              <div style="background: #FCF0D8; box-shadow: inset 0 0 0 1.5px #EAD6A8; border-radius: 999px; padding: 8px 18px; display: flex; align-items: center; gap: 8px"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F4A1.svg" style="width: 20px; height: 20px" alt=""><span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #8A6B2E">Lesson 3 of 3</span></div>
+            </div>
+            <div style="flex: 1"></div>
+
+            <div style="align-self: center; margin-bottom: 14px; max-width: 290px; position: relative">
+              <div style="background: #FFF9EC; box-shadow: 0 6px 18px rgba(120,100,60,0.16); border-radius: 20px; padding: 14px 20px; text-align: center"><div style="font-size: 19px; font-weight: 700; color: #51422F; line-height: 1.25">Threads can&rsquo;t cross &mdash; route the rocket around the blue line</div></div>
+              <div style="position: absolute; bottom: -7px; left: 50%; margin-left: -8px; width: 16px; height: 16px; background: #FFF9EC; transform: rotate(45deg)"></div>
+            </div>
+
+            <div style="background: #FCF6E8; border-radius: 26px; padding: 18px; align-self: center; box-shadow: inset 0 0 0 1.5px #EADFC4, 0 6px 18px rgba(120,100,60,0.10)">
+              <div style="width: 286px; height: 286px; position: relative">
+                <sc-for list="{{tiles4}}" as="t" hint-placeholder-count="16">
+                  <div style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 64px; height: 64px; border-radius: 14px; background: #F0E7D2; box-shadow: inset 0 0 0 1px #E4D8BD"></div>
+                </sc-for>
+                <svg width="286" height="286" viewBox="0 0 286 286" style="position: absolute; left: 0; top: 0">
+                  <polyline points="32,106 106,106 180,106 254,106" fill="none" stroke="#7C9EC9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  <polyline points="106,32 106,106" fill="none" stroke="#E07A52" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                </svg>
+                <div style="position: absolute; left: 4px; top: 78px; width: 56px; height: 56px; border-radius: 50%; background: #E8EDF4; box-shadow: 0 0 0 4px #7C9EC9; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F511.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 226px; top: 78px; width: 56px; height: 56px; border-radius: 50%; background: #E8EDF4; box-shadow: 0 0 0 4px #7C9EC9; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F512.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 78px; top: 4px; width: 56px; height: 56px; border-radius: 50%; background: #F9E5DC; box-shadow: 0 0 0 3.5px #E07A52, 0 0 18px rgba(224,122,82,0.5); display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F680.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 78px; top: 226px; width: 56px; height: 56px; border-radius: 50%; background: #F7EFDC; box-shadow: 0 0 0 2.5px #E0D3B6; display: flex; align-items: center; justify-content: center"><img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F315.svg" style="width: 38px; height: 38px" alt=""></div>
+                <div style="position: absolute; left: 88px; top: 88px; width: 36px; height: 36px; border-radius: 50%; background: #C96B6B; box-shadow: 0 0 0 4px rgba(201,107,107,0.22); display: flex; align-items: center; justify-content: center; color: #FFF7EC; font-size: 19px; font-weight: 700">&#10005;</div>
+                <img src="https://cdn.jsdelivr.net/npm/openmoji@latest/color/svg/1F446.svg" style="position: absolute; left: 116px; top: 116px; width: 40px; height: 40px; filter: drop-shadow(0 3px 4px rgba(80,60,30,0.3))" alt="">
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 8px">
+              <div style="height: 52px; padding: 0 36px; border-radius: 999px; background: #F0E7D2; color: #6B5B43; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">&#8617; Undo</div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: #B3A789">Skip tutorial</div>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 4px 0 12px"><div style="width: 130px; height: 5px; border-radius: 3px; background: #D9CDB2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== NEXT STEPS ===================== -->
+  <div style="margin-top: 52px; max-width: 980px; background: #FFFFFF; border-radius: 18px; padding: 22px 26px; box-shadow: 0 1px 2px rgba(20,22,30,0.05)">
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #9A9DA9; margin-bottom: 10px">NEXT STEPS</div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 14px; line-height: 1.55; color: #444752">1. The onboarding ramp: L1 connect &rarr; L2 fill &rarr; L3 no-cross, then L4 introduces the move limit and L5 the first wall &mdash; I can add those two if you want the full first-session arc.</div>
+      <div style="font-size: 14px; line-height: 1.55; color: #444752">2. With Home in place I can also do the win/fail/level-select transitions and a settings sheet.</div>
+      <div style="font-size: 14px; line-height: 1.55; color: #444752">3. Still on the table from before: interactive drag demo, color-blind palette pass, motion spec, Unity sizing sheet.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    // 3x3 board: 64px tiles, 88px pitch -> content 240x240
+    const tiles3 = [];
+    for (let r = 0; r < 3; r++)
+      for (let c = 0; c < 3; c++)
+        tiles3.push({ x: c * 88, y: r * 88 });
+
+    // 4x4 board: 64px tiles, 74px pitch -> content 286x286
+    const tiles4 = [];
+    for (let r = 0; r < 4; r++)
+      for (let c = 0; c < 4; c++)
+        tiles4.push({ x: c * 74, y: r * 74 });
+
+    // Lesson 2: the empty middle row (the cells the player must still cover)
+    const empties2 = [{ x: 0, y: 88 }, { x: 88, y: 88 }, { x: 176, y: 88 }];
+
+    return { tiles3, tiles4, empties2 };
+  }
+}
+</script>
+</body>
+</html>

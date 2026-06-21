@@ -1,0 +1,65 @@
+# ============ Unity ============
+# Generated folders (under EmojiFlow/)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Visual Studio / Rider / IDE generated
+.vs/
+.idea/
+.gradle/
+ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Build outputs
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+
+# Crashlytics / misc
+crashlytics-build.properties
+sysinfo.txt
+
+# ============ OS ============
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ============ Project-specific ============
+# 外部参考仓库（自带 .git，只读，不纳入本仓库）
+/_reference-wechat/
+# 误建的空 Unity 工程
+/Unity_Project/
+# 验证截图临时目录
+/_shots/
+/EmojiFlow/[Aa]ssets/Screenshots/
+/EmojiFlow/[Aa]ssets/Screenshots.meta
+# 设计交接的大体积二进制包（保留解压后的 html/md，忽略原始包）
+/_design/*.gz
+/_design/*.tar
+/_design/*.raw
+/_design/*.bin

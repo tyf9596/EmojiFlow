@@ -1,0 +1,48 @@
+{
+  "concepts": [
+    { "id": 1,  "emojiA": "🔑", "emojiB": "🔒", "theme": "tools",      "tier": 1 },
+    { "id": 2,  "emojiA": "🐝", "emojiB": "🍯", "theme": "creatures",  "tier": 1 },
+    { "id": 3,  "emojiA": "🕷️", "emojiB": "🕸️", "theme": "creatures",  "tier": 1 },
+    { "id": 4,  "emojiA": "🦷", "emojiB": "🪥", "theme": "hygiene",    "tier": 1 },
+    { "id": 5,  "emojiA": "🐛", "emojiB": "🦋", "theme": "lifecycle",  "tier": 1 },
+    { "id": 6,  "emojiA": "🥚", "emojiB": "🐣", "theme": "lifecycle",  "tier": 1 },
+    { "id": 7,  "emojiA": "🎣", "emojiB": "🐠", "theme": "fishing",    "tier": 1 },
+    { "id": 8,  "emojiA": "✂️", "emojiB": "📄", "theme": "stationery", "tier": 1 },
+    { "id": 9,  "emojiA": "🌧️", "emojiB": "☂️", "theme": "weather",    "tier": 1 },
+    { "id": 10, "emojiA": "🪡", "emojiB": "🧵", "theme": "tools",      "tier": 1 },
+
+    { "id": 11, "emojiA": "☕", "emojiB": "🥐", "theme": "breakfast",  "tier": 2 },
+    { "id": 12, "emojiA": "🍞", "emojiB": "🧈", "theme": "breakfast",  "tier": 2 },
+    { "id": 13, "emojiA": "🚀", "emojiB": "🌕", "theme": "space",      "tier": 2 },
+    { "id": 14, "emojiA": "🛸", "emojiB": "👽", "theme": "space",      "tier": 2 },
+    { "id": 15, "emojiA": "🏹", "emojiB": "🎯", "theme": "aim",        "tier": 2 },
+    { "id": 16, "emojiA": "⚽", "emojiB": "🥅", "theme": "aim",        "tier": 2 },
+    { "id": 17, "emojiA": "🖌️", "emojiB": "🎨", "theme": "art",        "tier": 2 },
+    { "id": 18, "emojiA": "📷", "emojiB": "🖼️", "theme": "art",        "tier": 2 },
+    { "id": 19, "emojiA": "🌽", "emojiB": "🍿", "theme": "food",       "tier": 2 },
+    { "id": 20, "emojiA": "🍇", "emojiB": "🍷", "theme": "food",       "tier": 2 },
+    { "id": 21, "emojiA": "🐄", "emojiB": "🥛", "theme": "farm",       "tier": 2 },
+    { "id": 22, "emojiA": "🐑", "emojiB": "🧶", "theme": "farm",       "tier": 2 },
+    { "id": 23, "emojiA": "🎤", "emojiB": "🎵", "theme": "music",      "tier": 2 },
+    { "id": 24, "emojiA": "🌱", "emojiB": "💧", "theme": "garden",     "tier": 2 },
+
+    { "id": 25, "emojiA": "🐶", "emojiB": "🦴", "theme": "pets",       "tier": 3 },
+    { "id": 26, "emojiA": "🐱", "emojiB": "🐟", "theme": "pets",       "tier": 3 },
+    { "id": 27, "emojiA": "🐰", "emojiB": "🥕", "theme": "pets",       "tier": 3 },
+    { "id": 28, "emojiA": "🐵", "emojiB": "🍌", "theme": "pets",       "tier": 3 },
+    { "id": 29, "emojiA": "🐼", "emojiB": "🎋", "theme": "pets",       "tier": 3 },
+    { "id": 30, "emojiA": "🐭", "emojiB": "🧀", "theme": "pets",       "tier": 3 },
+    { "id": 31, "emojiA": "🐨", "emojiB": "🌿", "theme": "pets",       "tier": 3 },
+
+    { "id": 32, "emojiA": "☀️", "emojiB": "🕶️", "theme": "weather",    "tier": 3 },
+    { "id": 33, "emojiA": "❄️", "emojiB": "🧤", "theme": "weather",    "tier": 3 },
+    { "id": 34, "emojiA": "🌬️", "emojiB": "🪁", "theme": "weather",    "tier": 3 },
+
+    { "id": 35, "emojiA": "🔨", "emojiB": "🪵", "theme": "tools",      "tier": 2 },
+    { "id": 36, "emojiA": "🦅", "emojiB": "🪶", "theme": "birds",      "tier": 2 },
+    { "id": 37, "emojiA": "🦉", "emojiB": "🌙", "theme": "birds",      "tier": 2 },
+    { "id": 38, "emojiA": "🎈", "emojiB": "🎉", "theme": "party",      "tier": 2 },
+    { "id": 39, "emojiA": "🎂", "emojiB": "🕯️", "theme": "party",      "tier": 2 },
+    { "id": 40, "emojiA": "🧦", "emojiB": "👟", "theme": "wear",       "tier": 2 }
+  ]
+}
