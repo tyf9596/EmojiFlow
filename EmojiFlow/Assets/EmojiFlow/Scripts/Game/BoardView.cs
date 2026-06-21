@@ -41,6 +41,7 @@ namespace EmojiFlow.Game
         readonly List<EpView> _eps = new List<EpView>();
         bool[] _wasConnected;
         Transform _hintRoot; Coroutine _hintCo; List<Vector3> _hintPts;   // 引导关：手指+虚线路径动画
+        bool _dragLead; Vector3 _dragLeadWorld;   // 拖动时：当前线尖朝指尖延伸（橡皮筋），消除"线滞后于手指"的延迟感
 
         float _cellSize, _boardLeftX, _boardTopY;
         int _cols, _rows;
@@ -274,13 +275,44 @@ namespace EmojiFlow.Game
         {
             if (_lines == null) return;
             var grid = _gc.Session.Grid;
+            // 正在拖动的那一对：线尖额外朝指尖延伸一段（橡皮筋），其余按节点画
+            int active = (_dragLead && _gc.Session.IsDragging) ? _gc.Session.ActivePairIndex : -1;
             for (int i = 0; i < _lines.Length; i++)
             {
                 var nodes = grid.Paths[i].Nodes;
                 var lr = _lines[i];
-                lr.positionCount = nodes.Count;
+                bool lead = i == active && nodes.Count > 0;
+                lr.positionCount = nodes.Count + (lead ? 1 : 0);
                 for (int n = 0; n < nodes.Count; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
+                if (lead) lr.SetPosition(nodes.Count, LeadPoint(nodes[nodes.Count - 1].r, nodes[nodes.Count - 1].c, active));
             }
+        }
+
+        /// <summary>拖动中：让活动线的线尖每帧朝指尖延伸（手感跟手）。由 BoardInput 每帧调用。</summary>
+        public void SetDragLead(Vector3 world) { _dragLead = true; _dragLeadWorld = world; RefreshLines(); }
+        public void ClearDragLead() { if (!_dragLead) return; _dragLead = false; RefreshLines(); }
+
+        // 从线头格中心朝指尖延伸，最多约 1 格；指尖所在格不可走（墙/别的线/别的端点）时只露一点点，不戳进去
+        Vector3 LeadPoint(int hr, int hc, int pair)
+        {
+            Vector3 head = CellCenter(hr, hc);
+            Vector3 d = _dragLeadWorld - head; d.z = 0f;
+            float maxLen = _cellSize * 0.92f;
+            if (WorldToCell(_dragLeadWorld, out int fr, out int fc) && !(fr == hr && fc == hc) && !LeadOk(fr, fc, pair))
+                maxLen = _cellSize * 0.34f;
+            float len = d.magnitude;
+            if (len > maxLen && len > 0.0001f) d *= maxLen / len;
+            return head + d;
+        }
+
+        bool LeadOk(int r, int c, int pair)
+        {
+            var cell = _gc.Session.Grid.GetCell(r, c);
+            if (cell == null || cell.IsWall) return false;
+            if (cell.HasEndpoint) return cell.EndpointPairIndex == pair;
+            if (cell.PathPairIndex >= 0 && cell.PathPairIndex != pair) return false;
+            if (cell.RequiredPairIndex >= 0 && cell.RequiredPairIndex != pair) return false;
+            return true;
         }
 
         // ── 引导提示：沿正确路线的虚线点 + 滑动的手指 emoji（玩家未画线时循环播放）──

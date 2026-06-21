@@ -248,7 +248,7 @@ namespace EmojiFlow.Game
             _levelTitle = Txt("title", root, top, new Vector2(0, -90), new Vector2(560, 80), 64, INK, TextAnchor.MiddleCenter);
             _levelTitle.fontStyle = FontStyle.Bold;
             _levelSize = Txt("size", root, top, new Vector2(0, -156), new Vector2(560, 40), 34, INK_MUTED, TextAnchor.MiddleCenter);
-            CircleBtn(root, topRight, new Vector2(-80, -100), "↻", () => gc.RestartLevel());
+            CircleBtnSprite(root, topRight, new Vector2(-80, -100), RuntimeSprites.Restart, CIRCLE_GLYPH, () => gc.RestartLevel());
 
             // Moves 区（引导关隐藏）
             _movesRoot = Rt("movesRoot", root, top, top, top, new Vector2(0, 0), new Vector2(1080, 200)).gameObject;
@@ -552,7 +552,9 @@ namespace EmojiFlow.Game
             var t = Txt("t", card, top, new Vector2(0, -150), new Vector2(680, 80), 64, INK, TextAnchor.MiddleCenter); t.text = "Level complete!"; t.fontStyle = FontStyle.Bold;
             _winSub = Txt("sub", card, top, new Vector2(0, -230), new Vector2(640, 60), 34, SUBTITLE, TextAnchor.MiddleCenter); _winSub.font = _fontBody;
             Pill(card, bot, new Vector2(0, 150), "Next level ›", TERRA, TERRA_TEXT, () => gc.NextLevel());
-            var rep = Txt("replay", card, bot, new Vector2(0, 80), new Vector2(300, 50), 34, INK_MUTED, TextAnchor.MiddleCenter); rep.text = "↻ Replay"; rep.font = _fontIcon;
+            var rep = Txt("replay", card, bot, new Vector2(34, 80), new Vector2(240, 50), 34, INK_MUTED, TextAnchor.MiddleCenter); rep.text = "Replay"; rep.font = _fontUI;
+            var repIcon = MkImg(Rt("repIc", card, bot, bot, bot, new Vector2(-66, 102), new Vector2(38, 38)), INK_MUTED, false);
+            repIcon.sprite = RuntimeSprites.Restart; repIcon.type = Image.Type.Simple; repIcon.preserveAspect = true;
             AddButton(rep.gameObject, () => gc.RestartLevel());
             _winPanel.SetActive(false);
         }
@@ -566,7 +568,9 @@ namespace EmojiFlow.Game
             _failSub = Txt("sub", card, top, new Vector2(0, -265), new Vector2(660, 90), 32, SUBTITLE, TextAnchor.UpperCenter); _failSub.font = _fontBody;
             // 主行动：+5 Moves & keep going（整宽 terracotta，不换行）
             var wide = WidePill(card, bot, new Vector2(0, 170), 660, "+5 Moves & keep going", IC_FOOT, TERRA, TERRA_TEXT, () => { gc.AddMoves(5); _failPanel.SetActive(false); });
-            var again = Txt("again", card, bot, new Vector2(0, 90), new Vector2(360, 50), 34, INK_MUTED, TextAnchor.MiddleCenter); again.text = "↻ Try again"; again.font = _fontIcon;
+            var again = Txt("again", card, bot, new Vector2(34, 90), new Vector2(320, 50), 34, INK_MUTED, TextAnchor.MiddleCenter); again.text = "Try again"; again.font = _fontUI;
+            var againIcon = MkImg(Rt("againIc", card, bot, bot, bot, new Vector2(-92, 112), new Vector2(38, 38)), INK_MUTED, false);
+            againIcon.sprite = RuntimeSprites.Restart; againIcon.type = Image.Type.Simple; againIcon.preserveAspect = true;
             AddButton(again.gameObject, () => gc.RestartLevel());
             _failPanel.SetActive(false);
         }
@@ -738,6 +742,18 @@ namespace EmojiFlow.Game
             var ring = MkCircle(parent, 116, CIRCLE_RING); SetAnchor(ring.rectTransform, anchor, pos);
             var bg = MkCircle(parent, 108, CIRCLE_BG); SetAnchor(bg.rectTransform, anchor, pos);
             var t = Txt("g", bg.transform, mid, Vector2.zero, new Vector2(108, 108), 56, CIRCLE_GLYPH, TextAnchor.MiddleCenter); t.text = glyph; t.fontStyle = FontStyle.Bold; t.font = _fontIcon;
+            AddButton(bg.gameObject, onClick);
+            return bg;
+        }
+
+        // 圆形按钮（图标用程序生成的 sprite，而非字体字形）——避免设备缺字形时图标空白（如 ↻）
+        Image CircleBtnSprite(Transform parent, Vector2 anchor, Vector2 pos, Sprite icon, Color tint, UnityEngine.Events.UnityAction onClick)
+        {
+            var ring = MkCircle(parent, 116, CIRCLE_RING); SetAnchor(ring.rectTransform, anchor, pos);
+            var bg = MkCircle(parent, 108, CIRCLE_BG); SetAnchor(bg.rectTransform, anchor, pos);
+            var irt = Rt("ic", bg.transform, mid, mid, mid, Vector2.zero, new Vector2(56, 56));
+            var img = irt.gameObject.AddComponent<Image>();
+            img.sprite = icon; img.color = tint; img.type = Image.Type.Simple; img.preserveAspect = true; img.raycastTarget = false;
             AddButton(bg.gameObject, onClick);
             return bg;
         }

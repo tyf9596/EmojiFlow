@@ -56,41 +56,49 @@ namespace EmojiFlow.Game
 
         void OnDrag(Vector2 screen)
         {
-            if (!ScreenToCell(screen, out int r, out int c)) return;
+            Vector3 world = ScreenToWorld(screen);
 
-            // 从当前格逐格逼近目标，填补快速拖动跳过的格子（每步仍由 GameSession 校验合法性）
-            int guard = 0;
-            while ((_curR != r || _curC != c) && guard++ < 64)
+            // 从当前格逐格逼近指尖所在格，填补快速拖动跳过的格子（每步仍由 GameSession 校验合法性）
+            if (_view.WorldToCell(world, out int r, out int c))
             {
-                int nr = _curR, nc = _curC;
-                if (Mathf.Abs(r - _curR) >= Mathf.Abs(c - _curC)) nr += r > _curR ? 1 : -1;
-                else nc += c > _curC ? 1 : -1;
-
-                var res = _gc.ExtendTo(nr, nc);
-                if (res == MoveResult.Extended || res == MoveResult.Backtracked) { _curR = nr; _curC = nc; }
-                else if (res == MoveResult.CompletedPair) { _curR = nr; _curC = nc; _dragging = false; break; }
-                else
+                int guard = 0;
+                while ((_curR != r || _curC != c) && guard++ < 64)
                 {
-                    if (res == MoveResult.Blocked && _feedback != null) _feedback.OnBlocked();
-                    break; // 受阻或无效：本帧停止逼近，等回到合法相邻格
+                    int nr = _curR, nc = _curC;
+                    if (Mathf.Abs(r - _curR) >= Mathf.Abs(c - _curC)) nr += r > _curR ? 1 : -1;
+                    else nc += c > _curC ? 1 : -1;
+
+                    var res = _gc.ExtendTo(nr, nc);
+                    if (res == MoveResult.Extended || res == MoveResult.Backtracked) { _curR = nr; _curC = nc; }
+                    else if (res == MoveResult.CompletedPair) { _curR = nr; _curC = nc; _dragging = false; break; }
+                    else
+                    {
+                        if (res == MoveResult.Blocked && _feedback != null) _feedback.OnBlocked();
+                        break; // 受阻或无效：本帧停止逼近，等回到合法相邻格
+                    }
                 }
             }
+
+            // 线尖每帧朝指尖延伸（即使本帧没跨格），消除"线滞后于手指"的延迟感
+            if (_dragging) _view.SetDragLead(world); else _view.ClearDragLead();
         }
 
         void OnUp()
         {
             if (_dragging) _gc.EndDrag();
             _dragging = false;
+            _view.ClearDragLead();
+        }
+
+        Vector3 ScreenToWorld(Vector2 screen)
+        {
+            if (cam == null) cam = Camera.main;
+            float z = -cam.transform.position.z;
+            return cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, z));
         }
 
         bool ScreenToCell(Vector2 screen, out int r, out int c)
-        {
-            r = c = -1;
-            if (cam == null) cam = Camera.main;
-            float z = -cam.transform.position.z;
-            Vector3 world = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, z));
-            return _view.WorldToCell(world, out r, out c);
-        }
+            => _view.WorldToCell(ScreenToWorld(screen), out r, out c);
 
         static bool IsOverUI()
         {

@@ -43,6 +43,12 @@ namespace EmojiFlow.Game
             get { if (_roundedUI == null) _roundedUI = MakeRoundedSlice(64, 22); return _roundedUI; }
         }
 
+        static Sprite _restart;
+        public static Sprite Restart       // 循环箭头（重玩/刷新图标）：程序生成的白色 alpha，避免设备字体缺 ↻ 字形→空白
+        {
+            get { if (_restart == null) _restart = MakeRestart(128); return _restart; }
+        }
+
         static Sprite MakeRoundedSlice(int size, int cornerPx)
         {
             var tex = NewTex(size);
@@ -140,6 +146,54 @@ namespace EmojiFlow.Game
                 }
             tex.SetPixels(px); tex.Apply();
             return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+
+        // 循环箭头：一段圆弧（顶部留 40° 缺口）+ 弧端的三角箭头。白色 alpha，可用 Image.color 染色。
+        static Sprite MakeRestart(int size)
+        {
+            var tex = NewTex(size);
+            var px = new Color[size * size];
+            float c = size * 0.5f;
+            float R = size * 0.30f;          // 弧半径
+            float th = size * 0.085f;        // 弧半宽
+            float two = Mathf.PI * 2f;
+            float startA = 110f * Mathf.Deg2Rad;            // 顶部偏左起
+            float endA = (110f + 320f) * Mathf.Deg2Rad;     // 逆时针扫 320°，顶部留 40° 缺口
+            float ea = endA % two;                          // 端点角（含进位）
+            var ctr = new Vector2(c, c);
+            var endDir = new Vector2(Mathf.Cos(ea), Mathf.Sin(ea));
+            var endPt = ctr + endDir * R;
+            var tan = new Vector2(-Mathf.Sin(ea), Mathf.Cos(ea));   // CCW 切向
+            float baseHalf = th + size * 0.06f;
+            var tip = endPt + tan * (size * 0.17f);
+            var bl = endPt + endDir * baseHalf;
+            var br = endPt - endDir * baseHalf;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    var p = new Vector2(x + 0.5f, y + 0.5f);
+                    float a = 0f;
+                    float dx = p.x - c, dy = p.y - c;
+                    float rad = Mathf.Sqrt(dx * dx + dy * dy);
+                    float ang = Mathf.Atan2(dy, dx);
+                    while (ang < startA) ang += two;
+                    if (ang <= endA)                         // 在扫掠范围内 → 画环带（1px AA）
+                        a = Mathf.Clamp01(0.5f - (Mathf.Abs(rad - R) - th));
+                    if (a < 1f && InTri(p, tip, bl, br)) a = 1f;   // 箭头三角
+                    px[y * size + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(a));
+                }
+            tex.SetPixels(px); tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+
+        static bool InTri(Vector2 p, Vector2 a, Vector2 b, Vector2 c)
+        {
+            float d1 = (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
+            float d2 = (p.x - c.x) * (b.y - c.y) - (b.x - c.x) * (p.y - c.y);
+            float d3 = (p.x - a.x) * (c.y - a.y) - (c.x - a.x) * (p.y - a.y);
+            bool neg = d1 < 0f || d2 < 0f || d3 < 0f;
+            bool pos = d1 > 0f || d2 > 0f || d3 > 0f;
+            return !(neg && pos);
         }
 
         static float SegDist(Vector2 p, Vector2 a, Vector2 b)
