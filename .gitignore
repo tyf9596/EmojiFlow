@@ -37,6 +37,11 @@ ExportedObj/
 *.unitypackage.meta
 *.app
 
+# Android signing — 绝不提交密钥库/密码（务必另存到密码管理器/项目外）
+*.keystore
+*.jks
+keystore.properties
+
 # Crashlytics / misc
 crashlytics-build.properties
 sysinfo.txt
