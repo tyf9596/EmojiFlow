@@ -51,8 +51,8 @@ namespace EmojiFlow.Game
         BoardInput _input;
 
         // ── 屏幕 ──
-        // 发布开关：未开发的 Daily 挑战在发布分支锁定（release 分支把此值改为 true）
-        const bool DailyLocked = false;
+        // 发布开关：未开发的 Daily 挑战在发布分支锁定（release 分支 = true）
+        const bool DailyLocked = true;
 
         enum Screen { Home, LevelSelect, Settings, Game }
         Screen _screen = Screen.Home;
