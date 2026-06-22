@@ -103,8 +103,8 @@ namespace EmojiFlow.Core
 
             var hovered = Grid.GetCell(r, c);
 
-            // 撞墙
-            if (hovered.IsWall) return MoveResult.Blocked;
+            // 撞墙 / 撞关着的障碍门（等价墙，得先连通对应工具对才能打开）
+            if (hovered.IsWall || hovered.ClosedGate) return MoveResult.Blocked;
             // 撞到别的对的线
             if (hovered.PathPairIndex >= 0 && hovered.PathPairIndex != ActivePairIndex) return MoveResult.Blocked;
             // 撞到别的对的端点
@@ -173,6 +173,7 @@ namespace EmojiFlow.Core
                 if (path == null) continue;
                 Grid.ClearPathByIndex(i);
                 foreach (var rc in path) Grid.SetPath(rc.r, rc.c, i);
+                CheckGameState();   // hint 连通一对也可能开门 / 直接过关
                 return true;
             }
             return false;
@@ -212,7 +213,7 @@ namespace EmojiFlow.Core
         bool Traversable(int r, int c, int pair)
         {
             var cell = Grid.GetCell(r, c);
-            if (cell == null || cell.IsWall) return false;
+            if (cell == null || cell.IsWall || cell.ClosedGate) return false;
             if (cell.HasEndpoint) return cell.EndpointPairIndex == pair;
             return cell.PathPairIndex < 0; // 空格（未被其它线占用）
         }
@@ -226,6 +227,7 @@ namespace EmojiFlow.Core
 
         void CheckGameState()
         {
+            Grid.RecomputeGates();   // 连通可能刚打开了某些门 → 影响覆盖判定
             bool pairsDone = Grid.AreAllPairsConnected() && Grid.AreAllRequiredSatisfied();
             bool covered = Grid.CountEmptyCells() == 0;
             bool needCoverage = Level == null || Level.requireCoverage;   // 引导第1关 false：连通即过

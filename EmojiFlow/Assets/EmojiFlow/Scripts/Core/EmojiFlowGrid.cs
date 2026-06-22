@@ -20,6 +20,10 @@ namespace EmojiFlow.Core
         public bool IsWall;
         public int RequiredPairIndex = -1; // 必经格限定的对（原版 requiredColor）
 
+        public int GatePairIndex = -1;     // 障碍门格：由这一对连通后打开（-1=非门格）
+        public bool GateOpen;              // 门是否已打开（latch：开过即常开）
+        public bool ClosedGate => GatePairIndex >= 0 && !GateOpen;  // 关着的门 = 等价于墙
+
         public bool IsCovered => PathPairIndex >= 0 || HasEndpoint;
     }
 
@@ -69,6 +73,11 @@ namespace EmojiFlow.Core
                     if (req.pos != null && IsValid(req.pos.row, req.pos.col))
                         Cells[req.pos.row, req.pos.col].RequiredPairIndex = req.pairIndex;
 
+            if (level.gates != null)
+                foreach (var g in level.gates)
+                    if (g.pos != null && IsValid(g.pos.row, g.pos.col))
+                        Cells[g.pos.row, g.pos.col].GatePairIndex = g.unlockedBy;   // 关着，等价墙
+
             for (int i = 0; i < level.pairs.Count; i++)
             {
                 var p = level.pairs[i];
@@ -97,7 +106,7 @@ namespace EmojiFlow.Core
         {
             if (!IsValid(r, c) || pairIndex < 0 || pairIndex >= Paths.Count) return;
             var cell = Cells[r, c];
-            if (cell.IsWall) return;
+            if (cell.IsWall || cell.ClosedGate) return;
             cell.PathPairIndex = pairIndex;
             var nodes = Paths[pairIndex].Nodes;
             if (!nodes.Exists(n => n.r == r && n.c == c))
@@ -138,10 +147,22 @@ namespace EmojiFlow.Core
                 for (int c = 0; c < Cols; c++)
                 {
                     var cell = Cells[r, c];
-                    if (cell.IsWall) continue;
+                    if (cell.IsWall || cell.ClosedGate) continue;   // 关着的门不计覆盖（开了才要填）
                     if (cell.PathPairIndex < 0 && !cell.HasEndpoint) count++;
                 }
             return count;
+        }
+
+        /// <summary>刷新门状态：某门的开锁对一旦连通，门永久打开（latch）。每次棋盘变化后调用。</summary>
+        public void RecomputeGates()
+        {
+            for (int r = 0; r < Rows; r++)
+                for (int c = 0; c < Cols; c++)
+                {
+                    var cell = Cells[r, c];
+                    if (cell.GatePairIndex >= 0 && !cell.GateOpen && IsPairConnected(cell.GatePairIndex))
+                        cell.GateOpen = true;
+                }
         }
 
         public bool AreAllPairsConnected()
@@ -196,7 +217,7 @@ namespace EmojiFlow.Core
             int n = 0;
             for (int r = 0; r < Rows; r++)
                 for (int c = 0; c < Cols; c++)
-                    if (!Cells[r, c].IsWall) n++;
+                    if (!Cells[r, c].IsWall && !Cells[r, c].ClosedGate) n++;
             return n;
         }
 

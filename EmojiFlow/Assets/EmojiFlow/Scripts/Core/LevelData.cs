@@ -41,6 +41,17 @@ namespace EmojiFlow.Core
         public int pairIndex;
     }
 
+    /// <summary>障碍门格（反应机制）：关着时是墙；当 unlockedBy 这一对连通后永久打开，变普通可走格。
+    /// 表现层用 obstacleEmoji 画关着的障碍、toolEmoji 在开门瞬间飞出。坐标 [col,row]。</summary>
+    [Serializable]
+    public class LevelGate
+    {
+        public Coord pos;
+        public int unlockedBy;        // 由这一对（pairs 下标）连通后打开
+        public string obstacleEmoji;  // 关着时显示的障碍字形（🪨/🔒/🔥/🧊/🌲…）
+        public string toolEmoji;      // 打开时飞出的工具字形（🔨/🔑/💧…）
+    }
+
     [Serializable]
     public class LevelData
     {
@@ -51,6 +62,7 @@ namespace EmojiFlow.Core
         public List<LevelPair> pairs = new List<LevelPair>();
         public List<Coord> walls = new List<Coord>();
         public List<LevelRequired> required = new List<LevelRequired>();
+        public List<LevelGate> gates = new List<LevelGate>();   // 反应机制门格（普通关留空）
         public bool requireCoverage = true;   // false=只需连通即可过关（用于引导第 1 关「只教连接」）；JSON 省略=true
         public List<Coord> hint = new List<Coord>();   // 引导关：正确路线（手指+虚线动画提示），普通关留空
     }

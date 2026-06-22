@@ -39,6 +39,8 @@ namespace EmojiFlow.Game
 
         class EpView { public int pair; public int r, c; public Transform group; public SpriteRenderer ring, fill, halo; public GameObject badge; public SpriteRenderer badgeFill; }
         readonly List<EpView> _eps = new List<EpView>();
+        class GateView { public int r, c; public SpriteRenderer border, fill, obstacle; public Vector3 obsScale; public bool open; public string tool; }
+        readonly List<GateView> _gates = new List<GateView>();
         bool[] _wasConnected;
         Transform _hintRoot; Coroutine _hintCo; List<Vector3> _hintPts;   // 引导关：手指+虚线路径动画
         bool _dragLead; Vector3 _leadTip;   // 拖动线尖：轴向锁定 + 平滑，跟手但不抖（不再自由橡皮筋）
@@ -77,7 +79,7 @@ namespace EmojiFlow.Game
         }
 
         void MakeRoot(ref Transform t, string n) { var go = new GameObject(n); go.transform.SetParent(transform, false); t = go.transform; }
-        void OnBoardChanged() { RefreshLines(); RefreshEndpoints(); DetectConnects(); UpdateHintVisibility(); }
+        void OnBoardChanged() { RefreshLines(); RefreshEndpoints(); RefreshGates(); DetectConnects(); UpdateHintVisibility(); }
 
         void Build()
         {
@@ -90,6 +92,11 @@ namespace EmojiFlow.Game
             ComputeLayout();
             Clear(_cardRoot); Clear(_cellsRoot); Clear(_linesRoot); Clear(_epRoot);
             _eps.Clear();
+            _gates.Clear();
+
+            // 障碍门格查表（[col,row] → gate）
+            var gateAt = new Dictionary<int, EmojiFlow.Core.LevelGate>();
+            if (level.gates != null) foreach (var g in level.gates) if (g.pos != null) gateAt[g.pos.row * _cols + g.pos.col] = g;
 
             // 奶油底板（含内描边：先大底-border 色，再 fill）
             float pad = PadFrac * _cellSize;
@@ -115,6 +122,19 @@ namespace EmojiFlow.Game
                     fill.transform.position = CellCenter(r, c);
                     fill.transform.localScale = Vector3.one * tile;
                     fill.color = cell.IsWall ? Color.white : TILE;   // 石头贴图自带颜色（noise 斑驳）
+
+                    // 障碍门格：关着时画成"被堵住"的暖灰格 + 障碍 emoji；开门后变普通格
+                    if (cell.GatePairIndex >= 0 && gateAt.TryGetValue(r * _cols + c, out var gd))
+                    {
+                        border.color = WALL_BORDER;
+                        fill.color = WALL;
+                        var obs = NewSprite(_cellsRoot, $"gate_{r}_{c}", EmojiSprites.Get(gd.obstacleEmoji), 3);
+                        obs.transform.position = CellCenter(r, c);
+                        var os = obs.sprite; float onative = os != null ? os.bounds.size.x : 1f;
+                        float osc = onative > 0.0001f ? (EmojiFrac * 1.04f * _cellSize) / onative : 1f;
+                        obs.transform.localScale = new Vector3(osc, osc, 1f);
+                        _gates.Add(new GateView { r = r, c = c, border = border, fill = fill, obstacle = obs, obsScale = obs.transform.localScale, open = false, tool = gd.toolEmoji });
+                    }
                 }
 
             // 端点（每对两个）
@@ -237,6 +257,55 @@ namespace EmojiFlow.Game
                 yield return null;
             }
             if (sr != null) Destroy(sr.gameObject);
+        }
+
+        // 障碍门：开锁对连通后门已 latch 打开 → 把障碍格变回普通格 + 播放破障动画（一次）
+        void RefreshGates()
+        {
+            if (_gates.Count == 0) return;
+            var grid = _gc.Session.Grid;
+            foreach (var gv in _gates)
+            {
+                var cell = grid.GetCell(gv.r, gv.c);
+                if (cell == null) continue;
+                if (cell.GateOpen && !gv.open)
+                {
+                    gv.open = true;
+                    if (gv.border != null) gv.border.color = TILE_BORDER;
+                    if (gv.fill != null) gv.fill.color = TILE;
+                    StartCoroutine(GateOpenFx(gv));
+                    if (Sfx.I != null) Sfx.I.Connect();
+                }
+            }
+        }
+
+        IEnumerator GateOpenFx(GateView gv)
+        {
+            Vector3 pos = CellCenter(gv.r, gv.c);
+            StartCoroutine(RippleCo(pos, new Color(0.78f, 0.55f, 0.32f)));   // 暖色破障涟漪
+            // 工具 emoji 从障碍处弹起并淡出
+            var tool = NewSprite(_epRoot, "tool", EmojiSprites.Get(gv.tool), 22);
+            var ts = tool.sprite; float tnative = ts != null ? ts.bounds.size.x : 1f;
+            float tbase = tnative > 0.0001f ? (EmojiFrac * _cellSize) / tnative : 1f;
+            float dur = 0.42f, t = 0f;
+            while (t < dur)
+            {
+                t += Time.deltaTime; float x = Mathf.Clamp01(t / dur);
+                if (gv.obstacle != null)
+                {
+                    gv.obstacle.transform.localScale = Vector3.Lerp(gv.obsScale, Vector3.one * 0.01f, x);
+                    var oc = gv.obstacle.color; oc.a = 1f - x; gv.obstacle.color = oc;
+                }
+                if (tool != null)
+                {
+                    tool.transform.position = pos + new Vector3(0f, x * _cellSize * 0.45f, 0f);
+                    tool.transform.localScale = Vector3.one * tbase * (1f + 0.35f * Mathf.Sin(Mathf.PI * x));
+                    var tc = tool.color; tc.a = 1f - x * x; tool.color = tc;
+                }
+                yield return null;
+            }
+            if (gv.obstacle != null) gv.obstacle.gameObject.SetActive(false);
+            if (tool != null) Destroy(tool.gameObject);
         }
 
         void RefreshEndpoints()
