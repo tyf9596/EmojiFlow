@@ -13,6 +13,7 @@ namespace EmojiFlow.Game
     {
         [SerializeField] private Camera cam;
         [SerializeField] private float doubleTapSeconds = 0.3f;
+        [SerializeField, Range(0.6f, 1f)] private float commitFrac = 0.95f;  // 指尖到达下一格中心(×格宽)才落子→无半格回弹
 
         GameController _gc;
         BoardView _view;
@@ -58,28 +59,30 @@ namespace EmojiFlow.Game
         {
             Vector3 world = ScreenToWorld(screen);
 
-            // 从当前格逐格逼近指尖所在格，填补快速拖动跳过的格子（每步仍由 GameSession 校验合法性）
-            if (_view.WorldToCell(world, out int r, out int c))
+            // commit-at-center：指尖每越过「下一格中心」才落一格（沿主轴），中间用线尖桥接。
+            // 半格回弹消失 → 不抖；快速拖动时循环多落几格补齐（每步仍由 GameSession 校验合法性）。
+            float thresh = _view.CellSize * commitFrac;
+            int guard = 0;
+            while (_dragging && guard++ < 64)
             {
-                int guard = 0;
-                while ((_curR != r || _curC != c) && guard++ < 64)
-                {
-                    int nr = _curR, nc = _curC;
-                    if (Mathf.Abs(r - _curR) >= Mathf.Abs(c - _curC)) nr += r > _curR ? 1 : -1;
-                    else nc += c > _curC ? 1 : -1;
+                Vector3 head = _view.CellCenter(_curR, _curC);
+                float dx = world.x - head.x, dy = world.y - head.y;
+                int nr = _curR, nc = _curC; float along;
+                if (Mathf.Abs(dx) >= Mathf.Abs(dy)) { nc += dx >= 0f ? 1 : -1; along = Mathf.Abs(dx); }
+                else { nr += dy >= 0f ? -1 : 1; along = Mathf.Abs(dy); }   // 世界 +y = 上 = row-1
+                if (along < thresh) break;                                 // 还没到下一格中心 → 本帧不落子
 
-                    var res = _gc.ExtendTo(nr, nc);
-                    if (res == MoveResult.Extended || res == MoveResult.Backtracked) { _curR = nr; _curC = nc; }
-                    else if (res == MoveResult.CompletedPair) { _curR = nr; _curC = nc; _dragging = false; break; }
-                    else
-                    {
-                        if (res == MoveResult.Blocked && _feedback != null) _feedback.OnBlocked();
-                        break; // 受阻或无效：本帧停止逼近，等回到合法相邻格
-                    }
+                var res = _gc.ExtendTo(nr, nc);
+                if (res == MoveResult.Extended || res == MoveResult.Backtracked) { _curR = nr; _curC = nc; }
+                else if (res == MoveResult.CompletedPair) { _curR = nr; _curC = nc; _dragging = false; break; }
+                else
+                {
+                    if (res == MoveResult.Blocked && _feedback != null) _feedback.OnBlocked();
+                    break; // 受阻或无效：本帧停止逼近，等回到合法相邻格
                 }
             }
 
-            // 线尖每帧朝指尖延伸（即使本帧没跨格），消除"线滞后于手指"的延迟感
+            // 线尖每帧朝指尖（轴向锁定后）平滑推进，桥接到尚未落子的下一格
             if (_dragging) _view.SetDragLead(world); else _view.ClearDragLead();
         }
 
