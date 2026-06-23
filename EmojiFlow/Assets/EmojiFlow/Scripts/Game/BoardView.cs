@@ -43,8 +43,6 @@ namespace EmojiFlow.Game
         readonly List<GateView> _gates = new List<GateView>();
         bool[] _wasConnected;
         Transform _hintRoot; Coroutine _hintCo; List<Vector3> _hintPts;   // 引导关：手指+虚线路径动画
-        bool _dragLead; Vector3 _leadTip;   // 拖动线尖：轴向锁定 + 平滑，跟手但不抖（不再自由橡皮筋）
-        const float LeadSmooth = 0.5f;
 
         float _cellSize, _boardLeftX, _boardTopY;
         int _cols, _rows;
@@ -345,65 +343,13 @@ namespace EmojiFlow.Game
         {
             if (_lines == null) return;
             var grid = _gc.Session.Grid;
-            // 正在拖动的那一对：线尖额外画一个平滑后的线尖点，其余按节点画
-            int active = (_dragLead && _gc.Session.IsDragging) ? _gc.Session.ActivePairIndex : -1;
             for (int i = 0; i < _lines.Length; i++)
             {
                 var nodes = grid.Paths[i].Nodes;
                 var lr = _lines[i];
-                bool lead = false;
-                if (i == active && nodes.Count > 0)
-                {
-                    Vector3 headC = CellCenter(nodes[nodes.Count - 1].r, nodes[nodes.Count - 1].c);
-                    lead = (_leadTip - headC).sqrMagnitude > _cellSize * _cellSize * 0.0009f;  // 线尖明显超出线头才加点
-                }
-                lr.positionCount = nodes.Count + (lead ? 1 : 0);
+                lr.positionCount = nodes.Count;
                 for (int n = 0; n < nodes.Count; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
-                if (lead) lr.SetPosition(nodes.Count, _leadTip);
             }
-        }
-
-        /// <summary>拖动中：每帧把活动线的线尖朝指尖（轴向锁定后）平滑推进。由 BoardInput 每帧调用。</summary>
-        public void SetDragLead(Vector3 world)
-        {
-            var grid = _gc.Session.Grid;
-            int pair = _gc.Session.IsDragging ? _gc.Session.ActivePairIndex : -1;
-            if (pair < 0 || pair >= grid.Paths.Count || grid.Paths[pair].Nodes.Count == 0) { ClearDragLead(); return; }
-            var head = grid.Paths[pair].Nodes[grid.Paths[pair].Nodes.Count - 1];
-            Vector3 target = LeadTarget(head.r, head.c, pair, world);
-            _leadTip = _dragLead ? Vector3.Lerp(_leadTip, target, LeadSmooth) : target;   // 平滑吸收触摸抖动
-            _dragLead = true;
-            RefreshLines();
-        }
-        public void ClearDragLead() { if (!_dragLead) return; _dragLead = false; RefreshLines(); }
-
-        // 线尖目标：只沿「主轴」朝指尖伸出（消除垂直方向抖动），最多 1 格；
-        // 回溯方向(自己的线)不伸，撞墙/别的线/别人端点只露一点（“顶住了”）。
-        Vector3 LeadTarget(int hr, int hc, int pair, Vector3 finger)
-        {
-            Vector3 head = CellCenter(hr, hc);
-            float dx = finger.x - head.x, dy = finger.y - head.y;
-            int nr = hr, nc = hc; Vector3 dir;
-            if (Mathf.Abs(dx) >= Mathf.Abs(dy)) { nc += dx >= 0f ? 1 : -1; dir = new Vector3(dx, 0f, 0f); }
-            else { nr += dy >= 0f ? -1 : 1; dir = new Vector3(0f, dy, 0f); }   // 世界 +y = 上 = row-1
-            float len = dir.magnitude;
-            if (len < 0.0001f) return head;
-            float cap = LeadCap(nr, nc, pair);
-            if (cap <= 0f) return head;
-            if (len > cap) dir *= cap / len;
-            return head + dir;
-        }
-
-        float LeadCap(int r, int c, int pair)
-        {
-            var cell = _gc.Session.Grid.GetCell(r, c);
-            float nudge = _cellSize * 0.22f;
-            if (cell == null || cell.IsWall) return nudge;                                    // 墙
-            if (cell.PathPairIndex == pair) return 0f;                                        // 自己的线（回溯方向）→ 不伸
-            if (cell.PathPairIndex >= 0) return nudge;                                        // 别的线
-            if (cell.HasEndpoint && cell.EndpointPairIndex != pair) return nudge;             // 别人的端点
-            if (cell.RequiredPairIndex >= 0 && cell.RequiredPairIndex != pair) return nudge;  // 别人的必经格
-            return _cellSize;                                                                 // 空格 / 自己的端点 → 伸满一格
         }
 
         // ── 引导提示：沿正确路线的虚线点 + 滑动的手指 emoji（玩家未画线时循环播放）──
