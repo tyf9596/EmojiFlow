@@ -16392,9 +16392,9 @@
   },
   {
    "level": 136,
-   "cols": 3,
+   "cols": 4,
    "rows": 4,
-   "maxMoves": 12,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16406,7 +16406,7 @@
       "row": 0
      },
      "pos2": {
-      "col": 2,
+      "col": 1,
       "row": 0
      }
     },
@@ -16416,30 +16416,21 @@
      "emojiB": "🍯",
      "colorHex": "#7C9EC9",
      "pos1": {
-      "col": 1,
-      "row": 1
+      "col": 2,
+      "row": 0
      },
      "pos2": {
-      "col": 1,
-      "row": 3
+      "col": 3,
+      "row": 0
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 2
-    },
-    {
-     "col": 2,
-     "row": 2
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 1,
+      "col": 2,
       "row": 2
      },
      "unlockedBy": 0,
@@ -16447,14 +16438,14 @@
      "toolEmoji": "🔨"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 137,
    "cols": 4,
-   "rows": 3,
-   "maxMoves": 12,
+   "rows": 4,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16462,12 +16453,12 @@
      "emojiB": "🔒",
      "colorHex": "#E07A52",
      "pos1": {
-      "col": 3,
+      "col": 0,
       "row": 0
      },
      "pos2": {
       "col": 3,
-      "row": 2
+      "row": 0
      }
     },
     {
@@ -16477,44 +16468,35 @@
      "colorHex": "#7C9EC9",
      "pos1": {
       "col": 0,
-      "row": 0
+      "row": 2
      },
      "pos2": {
-      "col": 0,
+      "col": 3,
       "row": 2
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 1
-    },
-    {
-     "col": 2,
-     "row": 1
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 1,
-      "row": 1
+      "col": 2,
+      "row": 2
      },
      "unlockedBy": 0,
      "obstacleEmoji": "🚪",
      "toolEmoji": "🔑"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 138,
-   "cols": 3,
+   "cols": 4,
    "rows": 4,
-   "maxMoves": 12,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16526,7 +16508,7 @@
       "row": 0
      },
      "pos2": {
-      "col": 2,
+      "col": 1,
       "row": 0
      }
     },
@@ -16536,45 +16518,36 @@
      "emojiB": "🐟",
      "colorHex": "#7C9EC9",
      "pos1": {
-      "col": 1,
-      "row": 1
+      "col": 2,
+      "row": 0
      },
      "pos2": {
-      "col": 1,
-      "row": 3
+      "col": 3,
+      "row": 0
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 2
-    },
-    {
-     "col": 2,
-     "row": 2
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 1,
-      "row": 2
+      "col": 3,
+      "row": 3
      },
      "unlockedBy": 0,
      "obstacleEmoji": "🕸️",
      "toolEmoji": "✂️"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 139,
-   "cols": 3,
-   "rows": 5,
-   "maxMoves": 12,
+   "cols": 5,
+   "rows": 4,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16586,7 +16559,7 @@
       "row": 0
      },
      "pos2": {
-      "col": 2,
+      "col": 1,
       "row": 0
      }
     },
@@ -16596,53 +16569,36 @@
      "emojiB": "🐟",
      "colorHex": "#7C9EC9",
      "pos1": {
-      "col": 1,
-      "row": 1
+      "col": 2,
+      "row": 0
      },
      "pos2": {
-      "col": 1,
-      "row": 4
+      "col": 4,
+      "row": 3
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 2
-    },
-    {
-     "col": 2,
-     "row": 2
-    },
-    {
-     "col": 0,
-     "row": 3
-    },
-    {
-     "col": 2,
-     "row": 3
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 1,
-      "row": 2
+      "col": 3,
+      "row": 1
      },
      "unlockedBy": 0,
      "obstacleEmoji": "🧊",
      "toolEmoji": "☀️"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 140,
    "cols": 5,
-   "rows": 3,
-   "maxMoves": 12,
+   "rows": 4,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16651,11 +16607,11 @@
      "colorHex": "#E07A52",
      "pos1": {
       "col": 0,
-      "row": 2
+      "row": 0
      },
      "pos2": {
-      "col": 4,
-      "row": 2
+      "col": 1,
+      "row": 0
      }
     },
     {
@@ -16664,38 +16620,21 @@
      "emojiB": "🌰",
      "colorHex": "#7C9EC9",
      "pos1": {
-      "col": 1,
+      "col": 2,
       "row": 0
      },
      "pos2": {
-      "col": 3,
-      "row": 0
+      "col": 4,
+      "row": 3
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 1
-    },
-    {
-     "col": 1,
-     "row": 1
-    },
-    {
-     "col": 3,
-     "row": 1
-    },
-    {
-     "col": 4,
-     "row": 1
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 2,
+      "col": 4,
       "row": 0
      },
      "unlockedBy": 0,
@@ -16703,14 +16642,14 @@
      "toolEmoji": "🪓"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 141,
    "cols": 4,
-   "rows": 4,
-   "maxMoves": 12,
+   "rows": 5,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16737,32 +16676,11 @@
      },
      "pos2": {
       "col": 3,
-      "row": 3
+      "row": 2
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 1
-    },
-    {
-     "col": 1,
-     "row": 1
-    },
-    {
-     "col": 2,
-     "row": 1
-    },
-    {
-     "col": 1,
-     "row": 3
-    },
-    {
-     "col": 2,
-     "row": 3
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
@@ -16775,14 +16693,14 @@
      "toolEmoji": "🔑"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 142,
-   "cols": 3,
-   "rows": 6,
-   "maxMoves": 12,
+   "cols": 5,
+   "rows": 5,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16794,7 +16712,7 @@
       "row": 0
      },
      "pos2": {
-      "col": 2,
+      "col": 1,
       "row": 0
      }
     },
@@ -16804,62 +16722,21 @@
      "emojiB": "🥕",
      "colorHex": "#7C9EC9",
      "pos1": {
-      "col": 1,
-      "row": 1
+      "col": 2,
+      "row": 0
      },
      "pos2": {
-      "col": 1,
-      "row": 5
+      "col": 4,
+      "row": 4
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 1
-    },
-    {
-     "col": 2,
-     "row": 1
-    },
-    {
-     "col": 0,
-     "row": 2
-    },
-    {
-     "col": 2,
-     "row": 2
-    },
-    {
-     "col": 0,
-     "row": 3
-    },
-    {
-     "col": 2,
-     "row": 3
-    },
-    {
-     "col": 0,
-     "row": 4
-    },
-    {
-     "col": 2,
-     "row": 4
-    },
-    {
-     "col": 0,
-     "row": 5
-    },
-    {
-     "col": 2,
-     "row": 5
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 1,
+      "col": 3,
       "row": 2
      },
      "unlockedBy": 0,
@@ -16867,14 +16744,14 @@
      "toolEmoji": "✂️"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 143,
-   "cols": 4,
-   "rows": 4,
-   "maxMoves": 12,
+   "cols": 5,
+   "rows": 5,
+   "maxMoves": 20,
    "pairs": [
     {
      "conceptId": 0,
@@ -16886,7 +16763,7 @@
       "row": 0
      },
      "pos2": {
-      "col": 3,
+      "col": 1,
       "row": 0
      }
     },
@@ -16896,57 +16773,36 @@
      "emojiB": "🐟",
      "colorHex": "#7C9EC9",
      "pos1": {
-      "col": 0,
-      "row": 2
+      "col": 2,
+      "row": 0
      },
      "pos2": {
-      "col": 3,
-      "row": 3
+      "col": 4,
+      "row": 4
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 1
-    },
-    {
-     "col": 1,
-     "row": 1
-    },
-    {
-     "col": 2,
-     "row": 1
-    },
-    {
-     "col": 1,
-     "row": 3
-    },
-    {
-     "col": 2,
-     "row": 3
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 2,
-      "row": 2
+      "col": 4,
+      "row": 0
      },
      "unlockedBy": 0,
      "obstacleEmoji": "🧊",
      "toolEmoji": "☀️"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
    "hint": []
   },
   {
    "level": 144,
-   "cols": 5,
-   "rows": 3,
-   "maxMoves": 12,
+   "cols": 6,
+   "rows": 4,
+   "maxMoves": 30,
    "pairs": [
     {
      "conceptId": 0,
@@ -16955,78 +16811,24 @@
      "colorHex": "#E07A52",
      "pos1": {
       "col": 0,
-      "row": 2
+      "row": 0
      },
      "pos2": {
-      "col": 4,
-      "row": 2
+      "col": 1,
+      "row": 0
      }
     },
     {
      "conceptId": 0,
-     "emojiA": "🐄",
-     "emojiB": "🥛",
+     "emojiA": "🔑",
+     "emojiB": "🔒",
      "colorHex": "#7C9EC9",
      "pos1": {
-      "col": 1,
+      "col": 2,
       "row": 0
      },
      "pos2": {
       "col": 3,
-      "row": 0
-     }
-    }
-   ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 1
-    },
-    {
-     "col": 1,
-     "row": 1
-    },
-    {
-     "col": 3,
-     "row": 1
-    },
-    {
-     "col": 4,
-     "row": 1
-    }
-   ],
-   "required": [],
-   "gates": [
-    {
-     "pos": {
-      "col": 2,
-      "row": 0
-     },
-     "unlockedBy": 0,
-     "obstacleEmoji": "🪨",
-     "toolEmoji": "🔨"
-    }
-   ],
-   "requireCoverage": false,
-   "hint": []
-  },
-  {
-   "level": 145,
-   "cols": 3,
-   "rows": 6,
-   "maxMoves": 12,
-   "pairs": [
-    {
-     "conceptId": 0,
-     "emojiA": "🔨",
-     "emojiB": "🪵",
-     "colorHex": "#E07A52",
-     "pos1": {
-      "col": 0,
-      "row": 0
-     },
-     "pos2": {
-      "col": 2,
       "row": 0
      }
     },
@@ -17034,71 +16836,24 @@
      "conceptId": 0,
      "emojiA": "🐝",
      "emojiB": "🍯",
-     "colorHex": "#7C9EC9",
-     "pos1": {
-      "col": 1,
-      "row": 1
-     },
-     "pos2": {
-      "col": 1,
-      "row": 4
-     }
-    },
-    {
-     "conceptId": 0,
-     "emojiA": "🔑",
-     "emojiB": "🔒",
      "colorHex": "#8FAE6E",
      "pos1": {
-      "col": 0,
-      "row": 5
+      "col": 4,
+      "row": 0
      },
      "pos2": {
-      "col": 2,
-      "row": 5
+      "col": 5,
+      "row": 0
      }
     }
    ],
-   "walls": [
-    {
-     "col": 0,
-     "row": 1
-    },
-    {
-     "col": 2,
-     "row": 1
-    },
-    {
-     "col": 0,
-     "row": 2
-    },
-    {
-     "col": 2,
-     "row": 2
-    },
-    {
-     "col": 0,
-     "row": 3
-    },
-    {
-     "col": 2,
-     "row": 3
-    },
-    {
-     "col": 0,
-     "row": 4
-    },
-    {
-     "col": 2,
-     "row": 4
-    }
-   ],
+   "walls": [],
    "required": [],
    "gates": [
     {
      "pos": {
-      "col": 1,
-      "row": 2
+      "col": 3,
+      "row": 3
      },
      "unlockedBy": 0,
      "obstacleEmoji": "🪨",
@@ -17106,15 +16861,89 @@
     },
     {
      "pos": {
-      "col": 1,
+      "col": 5,
       "row": 3
      },
-     "unlockedBy": 2,
+     "unlockedBy": 1,
      "obstacleEmoji": "🚪",
      "toolEmoji": "🔑"
     }
    ],
-   "requireCoverage": false,
+   "requireCoverage": true,
+   "hint": []
+  },
+  {
+   "level": 145,
+   "cols": 6,
+   "rows": 4,
+   "maxMoves": 30,
+   "pairs": [
+    {
+     "conceptId": 0,
+     "emojiA": "🔑",
+     "emojiB": "🔒",
+     "colorHex": "#E07A52",
+     "pos1": {
+      "col": 0,
+      "row": 0
+     },
+     "pos2": {
+      "col": 1,
+      "row": 0
+     }
+    },
+    {
+     "conceptId": 0,
+     "emojiA": "✂️",
+     "emojiB": "📄",
+     "colorHex": "#7C9EC9",
+     "pos1": {
+      "col": 2,
+      "row": 0
+     },
+     "pos2": {
+      "col": 3,
+      "row": 0
+     }
+    },
+    {
+     "conceptId": 0,
+     "emojiA": "🐱",
+     "emojiB": "🐟",
+     "colorHex": "#8FAE6E",
+     "pos1": {
+      "col": 4,
+      "row": 0
+     },
+     "pos2": {
+      "col": 5,
+      "row": 0
+     }
+    }
+   ],
+   "walls": [],
+   "required": [],
+   "gates": [
+    {
+     "pos": {
+      "col": 3,
+      "row": 3
+     },
+     "unlockedBy": 0,
+     "obstacleEmoji": "🚪",
+     "toolEmoji": "🔑"
+    },
+    {
+     "pos": {
+      "col": 5,
+      "row": 3
+     },
+     "unlockedBy": 1,
+     "obstacleEmoji": "🕸️",
+     "toolEmoji": "✂️"
+    }
+   ],
+   "requireCoverage": true,
    "hint": []
   }
  ]
