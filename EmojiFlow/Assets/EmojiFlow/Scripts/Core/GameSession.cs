@@ -161,8 +161,47 @@ namespace EmojiFlow.Core
         /// <summary>加步数（+Move 道具）。</summary>
         public void AddMoves(int n) { if (n > 0) MaxMoves += n; }
 
-        /// <summary>Hint：自动连通第一个未连通的对（BFS 走空格）。返回是否成功连了一对。</summary>
+        /// <summary>Hint：从「当前局面」求一个完整可通关解（全覆盖+门+必经格），揭示其中一条未连通的线。
+        /// 保证提示不会把局面走死：已连通的线优先保留；若它们已使局面无解则清盘救援后重解。
+        /// 求解超预算（几乎不会发生）才退回旧的单对 BFS。返回是否成功提示了一对。</summary>
         public bool SolveOnePair()
+        {
+            var res = LevelSolver.Solve(Grid, Level, true);
+            if (res == null)
+            {
+                res = LevelSolver.Solve(Grid, Level, false);
+                if (res != null)
+                    for (int i = 0; i < Grid.Paths.Count; i++) Grid.ClearPathByIndex(i);   // 现局面已无解：清盘救援
+            }
+            if (res == null) return LegacyHintOnePair();
+
+            // 按布线顺序挑第一条未连通、且路径上没有仍关着的门的线揭示
+            int reveal = -1;
+            foreach (var p in res.order)
+            {
+                if (Grid.IsPairConnected(p)) continue;
+                bool ok = true;
+                foreach (var rc in res.paths[p])
+                { var cell = Grid.GetCell(rc.r, rc.c); if (cell == null || cell.ClosedGate) { ok = false; break; } }
+                if (ok) { reveal = p; break; }
+            }
+            if (reveal < 0) return false;
+
+            var path2 = res.paths[reveal];
+            Grid.ClearPathByIndex(reveal);
+            foreach (var rc in path2)   // 只可能撞到未连通的半截线（连通线求解器已绕开）→ 清掉
+            {
+                var cell = Grid.GetCell(rc.r, rc.c);
+                if (cell != null && cell.PathPairIndex >= 0 && cell.PathPairIndex != reveal)
+                    Grid.ClearPathByIndex(cell.PathPairIndex);
+            }
+            foreach (var rc in path2) Grid.SetPath(rc.r, rc.c, reveal);
+            CheckGameState();   // hint 连通一对也可能开门 / 直接过关
+            return true;
+        }
+
+        /// <summary>旧版兜底：只连第一个未连通的对（BFS 最短路，不管全局）。仅当求解器超预算时使用。</summary>
+        bool LegacyHintOnePair()
         {
             for (int i = 0; i < Grid.Paths.Count; i++)
             {
@@ -173,7 +212,7 @@ namespace EmojiFlow.Core
                 if (path == null) continue;
                 Grid.ClearPathByIndex(i);
                 foreach (var rc in path) Grid.SetPath(rc.r, rc.c, i);
-                CheckGameState();   // hint 连通一对也可能开门 / 直接过关
+                CheckGameState();
                 return true;
             }
             return false;

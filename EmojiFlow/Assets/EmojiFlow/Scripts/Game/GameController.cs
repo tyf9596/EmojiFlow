@@ -38,6 +38,12 @@ namespace EmojiFlow.Game
 
         void Awake()
         {
+            // 安卓默认锁 30fps → 连线/引导等 deltaTime 动画一顿一顿；锁到屏幕刷新率（至少 60）
+            QualitySettings.vSyncCount = 0;
+            var rr = Screen.currentResolution.refreshRateRatio;
+            int hz = rr.denominator > 0 ? Mathf.RoundToInt((float)rr.numerator / rr.denominator) : 60;
+            Application.targetFrameRate = Mathf.Max(60, hz);
+
             Repo.Load(levelsJson, conceptsJson);
             ApplySettings();
         }

@@ -58,8 +58,9 @@ emoji-flow-Unity/
 
 ### 脚本地图（`Assets/EmojiFlow/Scripts/`）
 - **Core/**（纯逻辑，无 UnityEngine；可用 Unity 自带 Mono 离线编译跑 `_logic-test/Test.cs`，25 项断言）：
-  - `EmojiFlowGrid`（cells/paths、连通/全覆盖判定、`color`→`pairId`、IsPairConnected）
+  - `EmojiFlowGrid`（cells/paths、连通/全覆盖判定、`color`→`pairId`、IsPairConnected、门格 RecomputeGates）
   - `GameSession`（起手/拖线/收线状态机、计步、win/lose、`AddMoves`、`SolveOnePair`=Hint、`ClearPairLine`）
+  - `LevelSolver`（全局求解器：回溯+可达/死区剪枝，门/必经格感知；Hint 用它保证提示线来自完整可通关解，145 关实测 max 9ms；现局面无解时清盘救援）
   - `LevelData`/`EmojiConcept`（POCO）
 - **Game/**（MonoBehaviour）：`GameController`（关卡进度/PlayerPrefs、AddMoves、UseHint、事件 OnLevelLoaded/OnBoardChanged/OnWin/OnLose）、`BoardView`（Cozy 棋盘渲染 + 碰到才显色 + 连接弹跳/涟漪）、`BoardInput`（指针→格、逐格插值）、`UIController`（**屏幕状态机 Home/Settings/LevelSelect/Game + 引导覆盖 + Cozy HUD + 胜/负面板**；OpenMoji UI 图标用 `EmojiSprites.GetByCode`）、`Feedback`（抖动/震动/烟花；`HapticsEnabled` 开关）、`Sfx`（优先加载 `Resources/Audio/<name>`(wav/ogg/mp3)，缺则程序合成兜底；SFX 受 `Muted`、BGM 受 `SetMusic`；Awake 自动补 AudioListener）、`EmojiSprites`/`RuntimeSprites`（含 `Yarn` 贝塞尔毛线弧）、`LevelRepository`。
 
