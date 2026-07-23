@@ -43,6 +43,7 @@ namespace EmojiFlow.Game
         readonly List<GateView> _gates = new List<GateView>();
         bool[] _wasConnected;
         Transform _hintRoot; Coroutine _hintCo; List<Vector3> _hintPts;   // 引导关：手指+虚线路径动画
+        bool _dragLead; Vector3 _leadTip; int _leadAxis;   // 拖动线尖：随手指连续伸缩，但严格锁在格心连线上（0=横 1=竖）
 
         float _cellSize, _boardLeftX, _boardTopY;
         int _cols, _rows;
@@ -343,13 +344,68 @@ namespace EmojiFlow.Game
         {
             if (_lines == null) return;
             var grid = _gc.Session.Grid;
+            int active = (_dragLead && _gc.Session.IsDragging) ? _gc.Session.ActivePairIndex : -1;
             for (int i = 0; i < _lines.Length; i++)
             {
                 var nodes = grid.Paths[i].Nodes;
                 var lr = _lines[i];
-                lr.positionCount = nodes.Count;
+                bool lead = false;
+                if (i == active && nodes.Count > 0)
+                {
+                    Vector3 headC = CellCenter(nodes[nodes.Count - 1].r, nodes[nodes.Count - 1].c);
+                    lead = (_leadTip - headC).sqrMagnitude > _cellSize * _cellSize * 0.0004f;   // 线尖离线头 >2% 格宽才画
+                }
+                lr.positionCount = nodes.Count + (lead ? 1 : 0);
                 for (int n = 0; n < nodes.Count; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
+                if (lead) lr.SetPosition(nodes.Count, _leadTip);
             }
+        }
+
+        /// <summary>拖动中每帧调用：线尖 = 指尖在「格心连线」上的投影，随手连续伸缩、绝不斜飘。
+        /// 手指到达下一格中心时 BoardInput 才真正落子，线尖恰好走完整段 → 落子瞬间无跳变。</summary>
+        public void SetDragLead(Vector3 world)
+        {
+            var grid = _gc.Session.Grid;
+            int pair = _gc.Session.IsDragging ? _gc.Session.ActivePairIndex : -1;
+            if (pair < 0 || pair >= grid.Paths.Count || grid.Paths[pair].Nodes.Count == 0) { ClearDragLead(); return; }
+            var head = grid.Paths[pair].Nodes[grid.Paths[pair].Nodes.Count - 1];
+            Vector3 hc = CellCenter(head.r, head.c);
+            float dx = world.x - hc.x, dy = world.y - hc.y;
+            float ax = Mathf.Abs(dx), ay = Mathf.Abs(dy);
+
+            // 轴向滞回：近对角线时不来回换轴（防线尖横竖抖动）
+            int axis = _dragLead ? _leadAxis : (ax >= ay ? 0 : 1);
+            if (axis == 0 && ay > ax * 1.25f + _cellSize * 0.02f) axis = 1;
+            else if (axis == 1 && ax > ay * 1.25f + _cellSize * 0.02f) axis = 0;
+            _leadAxis = axis;
+
+            int nr = head.r, nc = head.c;
+            float along;
+            if (axis == 0) { nc += dx >= 0f ? 1 : -1; along = ax; }
+            else { nr += dy >= 0f ? -1 : 1; along = ay; }   // 世界 +y = 上 = row-1
+
+            float cap = LeadCap(nr, nc, pair);
+            float len = Mathf.Min(along, cap);
+            Vector3 dir = axis == 0 ? new Vector3(Mathf.Sign(dx), 0f, 0f) : new Vector3(0f, Mathf.Sign(dy), 0f);
+            _leadTip = hc + dir * len;   // 始终在格心连线上：另一轴分量恒为 0
+            _dragLead = true;
+            RefreshLines();
+        }
+
+        public void ClearDragLead() { if (!_dragLead) return; _dragLead = false; RefreshLines(); }
+
+        // 线尖最多能伸多远：空格/己方端点=一整格；墙/门/别人的线或端点=顶住一点点；自己的线（回溯方向）=不伸
+        float LeadCap(int r, int c, int pair)
+        {
+            var cell = _gc.Session.Grid.GetCell(r, c);
+            if (cell == null) return 0f;
+            if (cell.PathPairIndex == pair) return 0f;
+            float nudge = _cellSize * 0.18f;
+            if (cell.IsWall || cell.ClosedGate) return nudge;
+            if (cell.PathPairIndex >= 0) return nudge;
+            if (cell.HasEndpoint && cell.EndpointPairIndex != pair) return nudge;
+            if (cell.RequiredPairIndex >= 0 && cell.RequiredPairIndex != pair) return nudge;
+            return _cellSize;
         }
 
         // ── 引导提示：沿正确路线的虚线点 + 滑动的手指 emoji（玩家未画线时循环播放）──
