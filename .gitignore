@@ -68,3 +68,5 @@ desktop.ini
 /_design/*.tar
 /_design/*.raw
 /_design/*.bin
+# Unity 编辑器杂项临时目录
+/EmojiFlow/.utmp/
