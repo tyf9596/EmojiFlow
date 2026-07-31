@@ -13,7 +13,6 @@ namespace EmojiFlow.Game
     {
         [SerializeField] private Camera cam;
         [SerializeField] private float doubleTapSeconds = 0.3f;
-        [SerializeField, Range(0.6f, 1f)] private float commitFrac = 0.95f;  // 指尖到达下一格中心(×格宽)才落子；线尖刚好走完整段→无跳变
 
         GameController _gc;
         BoardView _view;
@@ -57,20 +56,15 @@ namespace EmojiFlow.Game
 
         void OnDrag(Vector2 screen)
         {
-            Vector3 world = ScreenToWorld(screen);
-
-            // commit-at-center：指尖越过「下一格中心」才落一格（沿主轴），线尖恰好在此刻走满整段 → 落子无跳变。
-            // 快速拖动时循环多落几格补齐（每步由 GameSession 校验合法性）。
-            float thresh = _view.CellSize * commitFrac;
+            // 手指进入新格即落子（沿主轴逐格逼近，快速拖动补齐跳过的格；每步由 GameSession 校验）。
+            // 视觉上的顺滑由 BoardView 的线段生长动画负责——线顶点永远只在格心上。
+            if (!ScreenToCell(screen, out int r, out int c)) return;
             int guard = 0;
-            while (_dragging && guard++ < 64)
+            while ((_curR != r || _curC != c) && guard++ < 64)
             {
-                Vector3 head = _view.CellCenter(_curR, _curC);
-                float dx = world.x - head.x, dy = world.y - head.y;
-                int nr = _curR, nc = _curC; float along;
-                if (Mathf.Abs(dx) >= Mathf.Abs(dy)) { nc += dx >= 0f ? 1 : -1; along = Mathf.Abs(dx); }
-                else { nr += dy >= 0f ? -1 : 1; along = Mathf.Abs(dy); }   // 世界 +y = 上 = row-1
-                if (along < thresh) break;                                 // 还没到下一格中心 → 本帧不落子
+                int nr = _curR, nc = _curC;
+                if (Mathf.Abs(r - _curR) >= Mathf.Abs(c - _curC)) nr += r > _curR ? 1 : -1;
+                else nc += c > _curC ? 1 : -1;
 
                 var res = _gc.ExtendTo(nr, nc);
                 if (res == MoveResult.Extended || res == MoveResult.Backtracked) { _curR = nr; _curC = nc; }
@@ -81,16 +75,12 @@ namespace EmojiFlow.Game
                     break; // 受阻或无效：本帧停止逼近，等回到合法相邻格
                 }
             }
-
-            // 线尖每帧沿格心连线朝指尖伸缩（连续跟手，不跳段）
-            if (_dragging) _view.SetDragLead(world); else _view.ClearDragLead();
         }
 
         void OnUp()
         {
             if (_dragging) _gc.EndDrag();
             _dragging = false;
-            _view.ClearDragLead();
         }
 
         Vector3 ScreenToWorld(Vector2 screen)

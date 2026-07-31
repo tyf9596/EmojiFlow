@@ -43,7 +43,8 @@ namespace EmojiFlow.Game
         readonly List<GateView> _gates = new List<GateView>();
         bool[] _wasConnected;
         Transform _hintRoot; Coroutine _hintCo; List<Vector3> _hintPts;   // 引导关：手指+虚线路径动画
-        bool _dragLead; Vector3 _leadTip; int _leadAxis;   // 拖动线尖：随手指连续伸缩，但严格锁在格心连线上（0=横 1=竖）
+        float[] _visLen;                 // 每条线已展示的长度（以段为单位）：小于实际段数时补间生长 → 顺滑无跳段
+        const float GrowSpeed = 16f;     // 生长速度（格/秒），落后越多追得越快
 
         float _cellSize, _boardLeftX, _boardTopY;
         int _cols, _rows;
@@ -163,6 +164,7 @@ namespace EmojiFlow.Game
             }
 
             _wasConnected = new bool[grid.Paths.Count];
+            _visLen = new float[grid.Paths.Count];
             RefreshLines();
             RefreshEndpoints();
             BuildHint();
@@ -340,72 +342,53 @@ namespace EmojiFlow.Game
             }
         }
 
+        /// <summary>画线：顶点永远只取格心（绝无斜线/歪钩）。新落的段不瞬间出现，
+        /// 而是由 Update 里的 _visLen 以 GrowSpeed 补间生长 → 顺滑；回撤/清线立即截断（跟手）。</summary>
         void RefreshLines()
         {
             if (_lines == null) return;
             var grid = _gc.Session.Grid;
-            int active = (_dragLead && _gc.Session.IsDragging) ? _gc.Session.ActivePairIndex : -1;
             for (int i = 0; i < _lines.Length; i++)
             {
                 var nodes = grid.Paths[i].Nodes;
                 var lr = _lines[i];
-                bool lead = false;
-                if (i == active && nodes.Count > 0)
+                if (nodes.Count == 0) { _visLen[i] = 0f; lr.positionCount = 0; continue; }
+
+                int segs = nodes.Count - 1;
+                if (_visLen[i] > segs) _visLen[i] = segs;   // 回撤/截断：立即收到当前线头
+
+                float v = _visLen[i];
+                int whole = Mathf.FloorToInt(v);
+                float frac = v - whole;
+                bool tip = whole < segs && frac > 0.02f;    // 正在生长的半段（端点仍是格心间插值 → 始终在格心折线上）
+
+                lr.positionCount = whole + 1 + (tip ? 1 : 0);
+                for (int n = 0; n <= whole; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
+                if (tip)
                 {
-                    Vector3 headC = CellCenter(nodes[nodes.Count - 1].r, nodes[nodes.Count - 1].c);
-                    lead = (_leadTip - headC).sqrMagnitude > _cellSize * _cellSize * 0.0004f;   // 线尖离线头 >2% 格宽才画
+                    Vector3 a = CellCenter(nodes[whole].r, nodes[whole].c);
+                    Vector3 b = CellCenter(nodes[whole + 1].r, nodes[whole + 1].c);
+                    lr.SetPosition(whole + 1, Vector3.Lerp(a, b, frac));
                 }
-                lr.positionCount = nodes.Count + (lead ? 1 : 0);
-                for (int n = 0; n < nodes.Count; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
-                if (lead) lr.SetPosition(nodes.Count, _leadTip);
             }
         }
 
-        /// <summary>拖动中每帧调用：线尖 = 指尖在「格心连线」上的投影，随手连续伸缩、绝不斜飘。
-        /// 手指到达下一格中心时 BoardInput 才真正落子，线尖恰好走完整段 → 落子瞬间无跳变。</summary>
-        public void SetDragLead(Vector3 world)
+        void Update()
         {
-            var grid = _gc.Session.Grid;
-            int pair = _gc.Session.IsDragging ? _gc.Session.ActivePairIndex : -1;
-            if (pair < 0 || pair >= grid.Paths.Count || grid.Paths[pair].Nodes.Count == 0) { ClearDragLead(); return; }
-            var head = grid.Paths[pair].Nodes[grid.Paths[pair].Nodes.Count - 1];
-            Vector3 hc = CellCenter(head.r, head.c);
-            float dx = world.x - hc.x, dy = world.y - hc.y;
-            float ax = Mathf.Abs(dx), ay = Mathf.Abs(dy);
-
-            // 轴向滞回：近对角线时不来回换轴（防线尖横竖抖动）
-            int axis = _dragLead ? _leadAxis : (ax >= ay ? 0 : 1);
-            if (axis == 0 && ay > ax * 1.25f + _cellSize * 0.02f) axis = 1;
-            else if (axis == 1 && ax > ay * 1.25f + _cellSize * 0.02f) axis = 0;
-            _leadAxis = axis;
-
-            int nr = head.r, nc = head.c;
-            float along;
-            if (axis == 0) { nc += dx >= 0f ? 1 : -1; along = ax; }
-            else { nr += dy >= 0f ? -1 : 1; along = ay; }   // 世界 +y = 上 = row-1
-
-            float cap = LeadCap(nr, nc, pair);
-            float len = Mathf.Min(along, cap);
-            Vector3 dir = axis == 0 ? new Vector3(Mathf.Sign(dx), 0f, 0f) : new Vector3(0f, Mathf.Sign(dy), 0f);
-            _leadTip = hc + dir * len;   // 始终在格心连线上：另一轴分量恒为 0
-            _dragLead = true;
-            RefreshLines();
-        }
-
-        public void ClearDragLead() { if (!_dragLead) return; _dragLead = false; RefreshLines(); }
-
-        // 线尖最多能伸多远：空格/己方端点=一整格；墙/门/别人的线或端点=顶住一点点；自己的线（回溯方向）=不伸
-        float LeadCap(int r, int c, int pair)
-        {
-            var cell = _gc.Session.Grid.GetCell(r, c);
-            if (cell == null) return 0f;
-            if (cell.PathPairIndex == pair) return 0f;
-            float nudge = _cellSize * 0.18f;
-            if (cell.IsWall || cell.ClosedGate) return nudge;
-            if (cell.PathPairIndex >= 0) return nudge;
-            if (cell.HasEndpoint && cell.EndpointPairIndex != pair) return nudge;
-            if (cell.RequiredPairIndex >= 0 && cell.RequiredPairIndex != pair) return nudge;
-            return _cellSize;
+            if (_lines == null || _gc.Session.Grid == null) return;
+            var paths = _gc.Session.Grid.Paths;
+            bool any = false;
+            for (int i = 0; i < _lines.Length && i < paths.Count; i++)
+            {
+                int segs = Mathf.Max(0, paths[i].Nodes.Count - 1);
+                if (_visLen[i] < segs)
+                {
+                    float speed = Mathf.Max(GrowSpeed, (segs - _visLen[i]) * 12f);   // 快速拖动/Hint 整条线时追得更快
+                    _visLen[i] = Mathf.Min(segs, _visLen[i] + speed * Time.deltaTime);
+                    any = true;
+                }
+            }
+            if (any) RefreshLines();
         }
 
         // ── 引导提示：沿正确路线的虚线点 + 滑动的手指 emoji（玩家未画线时循环播放）──
