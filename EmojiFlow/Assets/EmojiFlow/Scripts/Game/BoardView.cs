@@ -412,9 +412,18 @@ namespace EmojiFlow.Game
             }
             else
             {
+                // 拐弯方向的线尖：等长过线宽一半（藏在圆头帽里的长度）再出现——露头瞬间突出量≈0，
+                // 圆帽平滑过渡成圆角接头，消除「直线变圆角」的闪烁；直行方向仍即时跟手。
+                bool corner = false;
+                if (nodes.Count >= 2)
+                {
+                    var prev = nodes[nodes.Count - 2];
+                    corner = !(head.r - prev.r == sr && head.c - prev.c == sc);
+                }
+                float minT = corner ? LineFrac * _cellSize * 0.55f : _cellSize * 0.02f;
                 float cap = TipCap(nr, nc, pair);
                 float t = Mathf.Min(along, cap);
-                if (t > _cellSize * 0.02f)
+                if (t > minT)
                 {
                     lr.positionCount = nodes.Count + 1;
                     for (int n = 0; n < nodes.Count; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
