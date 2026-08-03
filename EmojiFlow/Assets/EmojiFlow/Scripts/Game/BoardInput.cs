@@ -56,31 +56,37 @@ namespace EmojiFlow.Game
 
         void OnDrag(Vector2 screen)
         {
-            // 手指进入新格即落子（沿主轴逐格逼近，快速拖动补齐跳过的格；每步由 GameSession 校验）。
-            // 视觉上的顺滑由 BoardView 的线段生长动画负责——线顶点永远只在格心上。
-            if (!ScreenToCell(screen, out int r, out int c)) return;
-            int guard = 0;
-            while ((_curR != r || _curC != c) && guard++ < 64)
+            // 手指进入新格即落子（沿主轴逐格逼近，快速拖动补齐跳过的格；每步由 GameSession 校验，
+            // 撞到别的线会把它切断让位）。像素级跟手由 BoardView 的投影线尖负责。
+            Vector3 world = ScreenToWorld(screen);
+            if (_view.WorldToCell(world, out int r, out int c))
             {
-                int nr = _curR, nc = _curC;
-                if (Mathf.Abs(r - _curR) >= Mathf.Abs(c - _curC)) nr += r > _curR ? 1 : -1;
-                else nc += c > _curC ? 1 : -1;
-
-                var res = _gc.ExtendTo(nr, nc);
-                if (res == MoveResult.Extended || res == MoveResult.Backtracked) { _curR = nr; _curC = nc; }
-                else if (res == MoveResult.CompletedPair) { _curR = nr; _curC = nc; _dragging = false; break; }
-                else
+                int guard = 0;
+                while (_dragging && (_curR != r || _curC != c) && guard++ < 64)
                 {
-                    if (res == MoveResult.Blocked && _feedback != null) _feedback.OnBlocked();
-                    break; // 受阻或无效：本帧停止逼近，等回到合法相邻格
+                    int nr = _curR, nc = _curC;
+                    if (Mathf.Abs(r - _curR) >= Mathf.Abs(c - _curC)) nr += r > _curR ? 1 : -1;
+                    else nc += c > _curC ? 1 : -1;
+
+                    var res = _gc.ExtendTo(nr, nc);
+                    if (res == MoveResult.Extended || res == MoveResult.Backtracked) { _curR = nr; _curC = nc; }
+                    else if (res == MoveResult.CompletedPair) { _curR = nr; _curC = nc; _dragging = false; break; }
+                    else
+                    {
+                        if (res == MoveResult.Blocked && _feedback != null) _feedback.OnBlocked();
+                        break; // 受阻或无效：本帧停止逼近，等回到合法相邻格
+                    }
                 }
             }
+            // 线尖每帧跟手（即使本帧没跨格）；拖动结束（自动收线）则清掉
+            if (_dragging) _view.SetDragTip(world); else _view.ClearDragTip();
         }
 
         void OnUp()
         {
             if (_dragging) _gc.EndDrag();
             _dragging = false;
+            _view.ClearDragTip();
         }
 
         Vector3 ScreenToWorld(Vector2 screen)

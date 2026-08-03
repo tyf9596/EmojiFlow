@@ -67,10 +67,12 @@ emoji-flow-Unity/
 ### 视觉：Warm Cozy「Cozy Complete」（Claude Design D 方向，9 屏）
 两份交接包：`_design/extracted/emoji-ui/`（v2，3 屏）+ `_design/complete/emoji-ui/`（**Cozy Complete，9 屏 = Home/Settings/LevelSelect + 引导 L1–L3 + 游戏中/过关/失败**；README 指明读 `Emoji Flow - Cozy Complete.dc.html`）。配色=12 大地色板 + 奶油底 `#F7F0E1`/`#FCF6E8`；字体 Baloo 2 + DM Sans（`Resources/Fonts/`）；UI 图标 = OpenMoji 72×72 PNG（本轮新增 13 个：⚙️⭐🔊🗺️🎁💡👣📳🤚🌐☁️📜👆，下载源见 `_analysis/download-emoji.mjs` 同一 gh CDN）。成果图 `docs/images/cozy_complete_*.png`。
 
-### 当前玩法规则（在原版铁律上的细化，用户已确认）
+### 当前玩法规则（在原版铁律上的细化，用户已确认；2026-08 改为 Flow Free 式手感）
 - 端点**碰到才显色**：只有线经过的端点显配对色，伙伴端点在被连到前保持中性（保留"找伙伴"乐趣）。
-- **连通**才计 1 步；画了线没连通（连错/半截）**也 +1 步并清线**；仅点一下不拖动不计步。
-- **点已连成的线 → 一次性整条取消**（非端点格不再 truncate）。
+- **只有连通瞬间计 1 步**；半截线（长>1）松手**原地保留**（合法状态，不清除不计步）；仅点一下不拖动不计步。
+- **切线让位（Flow 式）**：新线碰到别的对的线**不算撞**——旧线从触点截断（`TruncatePathBefore`），保留断口之前的残段让位；被切的已连通线变半截，需重连。撞墙/关着的门/别人端点/别人必经格仍是 Blocked（抖动）。
+- **断口可抓**：点半截线的**尾节**→ 抓住继续画；点**线身** → 一次性整条取消；双击所在对整条取消。
+- **拖线渲染**：线顶点只在格心网格上；拖动中线尖=手指投影（伸进下一格 0~0.5 格 / 缩回上一段，像素级跟手，轴向滞回防抖）；Hint/被切线用 `_visLen` 生长补间/瞬时截断。
 - 道具：**+5 Moves**（加步，占位无门槛）、**Hint ×3/关**（BFS 自动连一对）。
 - 连通瞬间：端点 scale 弹跳 + 配对色涟漪 + ✓ 徽章 + "叮"音效。
 

@@ -82,8 +82,19 @@ namespace EmojiFlow.Core
             }
             if (cell.PathPairIndex >= 0)
             {
-                // 点在已有线上（非端点）→ 一次性清掉整条线，不进入拖动（避免「截断一段再清」的分段动画）
-                Grid.ClearPathByIndex(cell.PathPairIndex);
+                int p = cell.PathPairIndex;
+                var nodes = Grid.Paths[p].Nodes;
+                bool isTail = nodes.Count > 0 && nodes[nodes.Count - 1].r == r && nodes[nodes.Count - 1].c == c;
+                if (isTail && !Grid.IsPairConnected(p))
+                {
+                    // 点在半截线的断口上 → 抓住它继续画（Flow 式续线）
+                    IsDragging = true;
+                    ActivePairIndex = p;
+                    _lastCell = new RC(r, c);
+                    return true;
+                }
+                // 点在线身上（非断口）→ 一次性清掉整条线，不进入拖动
+                Grid.ClearPathByIndex(p);
                 return false;
             }
             return false;
@@ -105,12 +116,13 @@ namespace EmojiFlow.Core
 
             // 撞墙 / 撞关着的障碍门（等价墙，得先连通对应工具对才能打开）
             if (hovered.IsWall || hovered.ClosedGate) return MoveResult.Blocked;
-            // 撞到别的对的线
-            if (hovered.PathPairIndex >= 0 && hovered.PathPairIndex != ActivePairIndex) return MoveResult.Blocked;
             // 撞到别的对的端点
             if (hovered.HasEndpoint && hovered.EndpointPairIndex != ActivePairIndex) return MoveResult.Blocked;
             // 必经格只许对应的对进入
             if (hovered.RequiredPairIndex >= 0 && hovered.RequiredPairIndex != ActivePairIndex) return MoveResult.Blocked;
+            // Flow 式让位：碰到别的对的线不算撞——旧线从触点起截断（保留断口之前的残段），格子让给新线
+            if (hovered.PathPairIndex >= 0 && hovered.PathPairIndex != ActivePairIndex)
+                Grid.TruncatePathBefore(hovered.PathPairIndex, r, c);
 
             var nodes = Grid.Paths[ActivePairIndex].Nodes;
             int idx = nodes.FindIndex(n => n.r == r && n.c == c);
@@ -135,7 +147,8 @@ namespace EmojiFlow.Core
             return MoveResult.Extended;
         }
 
-        /// <summary>松手收线。线长&gt;1 计一步；只有起点一格则丢弃。然后判定胜负。</summary>
+        /// <summary>松手收线（Flow 式）：连通 → 计 1 步；半截线（长&gt;1）原地保留、不计步（之后可从断口继续，
+        /// 也可能被别的线切断）；仅点一下没拖动 → 清掉不计步。然后判定胜负。</summary>
         public void EndDrag()
         {
             if (!IsDragging) return;
@@ -145,13 +158,9 @@ namespace EmojiFlow.Core
             bool connected = pair >= 0 && Grid.IsPairConnected(pair);
             if (connected)
                 MovesUsed++;                              // 连通 → 计 1 步
-            else if (path != null && path.Nodes.Count > 1)
-            {
-                MovesUsed++;                              // 画了线却没连通（连错/半截）→ 也消耗 1 步
-                Grid.ClearPathByIndex(pair);              // 线消失
-            }
-            else if (pair >= 0)
+            else if (path != null && path.Nodes.Count <= 1 && pair >= 0)
                 Grid.ClearPathByIndex(pair);              // 仅点一下没拖动 → 不计步、清掉
+            // 半截线保留在原地：不计步、不清除
 
             IsDragging = false;
             ActivePairIndex = -1;

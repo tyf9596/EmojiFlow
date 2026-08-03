@@ -129,6 +129,22 @@ namespace EmojiFlow.Core
             nodes.RemoveRange(targetIdx + 1, nodes.Count - (targetIdx + 1));
         }
 
+        /// <summary>把某条线截断到 (targetR,targetC) 之前——该格及其后的节点全部让出（Flow 式被新线切断）。
+        /// 保留断口之前的残段；若断在第一节（端点）则整条清空。</summary>
+        public void TruncatePathBefore(int pairIndex, int targetR, int targetC)
+        {
+            if (pairIndex < 0 || pairIndex >= Paths.Count) return;
+            var nodes = Paths[pairIndex].Nodes;
+            int idx = nodes.FindIndex(n => n.r == targetR && n.c == targetC);
+            if (idx < 0) return;
+            for (int i = nodes.Count - 1; i >= idx; i--)
+            {
+                var cell = GetCell(nodes[i].r, nodes[i].c);
+                if (cell != null && cell.PathPairIndex == pairIndex) cell.PathPairIndex = -1;
+            }
+            nodes.RemoveRange(idx, nodes.Count - idx);
+        }
+
         public void ClearPathByIndex(int pairIndex)
         {
             if (pairIndex < 0 || pairIndex >= Paths.Count) return;
