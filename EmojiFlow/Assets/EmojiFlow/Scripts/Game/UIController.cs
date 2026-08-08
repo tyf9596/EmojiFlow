@@ -250,6 +250,10 @@ namespace EmojiFlow.Game
             _levelSize = Txt("size", root, top, new Vector2(0, -156), new Vector2(560, 40), 34, INK_MUTED, TextAnchor.MiddleCenter);
             CircleBtnSprite(root, topRight, new Vector2(-80, -100), RuntimeSprites.Restart, CIRCLE_GLYPH, () => gc.RestartLevel());
 
+            // 构建水印：确认设备上跑的是哪个构建（每次出测试包前手动 bump 标签）
+            var btag = Txt("btag", root, bot, new Vector2(440, 16), new Vector2(280, 28), 20, INK_MUTED, TextAnchor.MiddleRight);
+            btag.font = _fontBody; btag.text = "v" + Application.version + " flow-r3"; btag.raycastTarget = false;
+
             // Moves 区（引导关隐藏）
             _movesRoot = Rt("movesRoot", root, top, top, top, new Vector2(0, 0), new Vector2(1080, 200)).gameObject;
             var mr = _movesRoot.transform;

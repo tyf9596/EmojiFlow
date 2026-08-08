@@ -49,6 +49,24 @@ namespace EmojiFlow.Game
             get { if (_restart == null) _restart = MakeRestart(128); return _restart; }
         }
 
+        static Sprite _square;
+        public static Sprite Square        // 1×1 世界单位纯白方块（拼线用：方条按轴向缩放，无任何动态三角化）
+        {
+            get
+            {
+                if (_square == null)
+                {
+                    var tex = NewTex(4);
+                    var px = new Color[16];
+                    for (int i = 0; i < 16; i++) px[i] = Color.white;
+                    tex.filterMode = FilterMode.Point;
+                    tex.SetPixels(px); tex.Apply();
+                    _square = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+                }
+                return _square;
+            }
+        }
+
         static Sprite MakeRoundedSlice(int size, int cornerPx)
         {
             var tex = NewTex(size);

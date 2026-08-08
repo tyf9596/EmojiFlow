@@ -34,8 +34,12 @@ namespace EmojiFlow.Game
 
         GameController _gc;
         Transform _cardRoot, _cellsRoot, _linesRoot, _epRoot;
-        LineRenderer[] _lines;
-        Material _lineMat, _spriteMat;
+        Material _spriteMat;
+
+        /// <summary>拼件式连线：每个格心一个圆片 + 相邻格心一根方条（+ 拖动时的线尖方条/圆片）。
+        /// 已铺拼件几何恒定 → 拐角/粗细零抖动；所有平台渲染一致（不依赖 LineRenderer 动态三角化）。</summary>
+        class LineView { public Transform root; public Color color; public List<SpriteRenderer> pool = new List<SpriteRenderer>(); public int used; }
+        LineView[] _lines;
 
         class EpView { public int pair; public int r, c; public Transform group; public SpriteRenderer ring, fill, halo; public GameObject badge; public SpriteRenderer badgeFill; }
         readonly List<EpView> _eps = new List<EpView>();
@@ -43,8 +47,6 @@ namespace EmojiFlow.Game
         readonly List<GateView> _gates = new List<GateView>();
         bool[] _wasConnected;
         Transform _hintRoot; Coroutine _hintCo; List<Vector3> _hintPts;   // 引导关：手指+虚线路径动画
-        float[] _visLen;                 // 每条线已展示的长度（以段为单位）：小于实际段数时补间生长 → 顺滑无跳段
-        const float GrowSpeed = 16f;     // 生长速度（格/秒），落后越多追得越快
         bool _hasTip; Vector3 _tipWorld; int _tipAxis = -1;   // 拖动线尖：手指在格心网格上的投影（像素级跟手），带轴向滞回
 
         float _cellSize, _boardLeftX, _boardTopY;
@@ -56,7 +58,6 @@ namespace EmojiFlow.Game
             _gc = GetComponent<GameController>();
             if (cam == null) cam = Camera.main;
             if (cam != null) { cam.backgroundColor = SCREEN_BG; cam.clearFlags = CameraClearFlags.SolidColor; }
-            _lineMat = new Material(Shader.Find("Sprites/Default"));
             var sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
             _spriteMat = new Material(sh != null ? sh : Shader.Find("Sprites/Default"));
             MakeRoot(ref _cardRoot, "Card");
@@ -147,25 +148,16 @@ namespace EmojiFlow.Game
                 MakeEndpoint(i, p.pos2.row, p.pos2.col, p.emojiB, cushion);
             }
 
-            // 连线
-            _lines = new LineRenderer[grid.Paths.Count];
-            float w = LineFrac * _cellSize;
+            // 连线（拼件式）
+            _lines = new LineView[grid.Paths.Count];
             for (int i = 0; i < grid.Paths.Count; i++)
             {
                 var go = new GameObject($"Line_{i}");
                 go.transform.SetParent(_linesRoot, false);
-                var lr = go.AddComponent<LineRenderer>();
-                lr.useWorldSpace = true; lr.material = _lineMat;
-                lr.numCapVertices = 10; lr.numCornerVertices = 10;
-                lr.alignment = LineAlignment.View; lr.textureMode = LineTextureMode.Stretch;
-                lr.startWidth = lr.endWidth = w; lr.sortingOrder = 5;
-                Color col = Hex(level.pairs[i].colorHex);
-                lr.startColor = lr.endColor = col; lr.positionCount = 0;
-                _lines[i] = lr;
+                _lines[i] = new LineView { root = go.transform, color = Hex(level.pairs[i].colorHex) };
             }
 
             _wasConnected = new bool[grid.Paths.Count];
-            _visLen = new float[grid.Paths.Count];
             RefreshLines();
             RefreshEndpoints();
             BuildHint();
@@ -343,9 +335,8 @@ namespace EmojiFlow.Game
             }
         }
 
-        /// <summary>画线：顶点只在格心网格上（绝无斜线/歪钩）。
-        /// 正在拖的线 → 线尖=手指在格心连线上的投影（像素级跟手，可伸进下一格/缩回上一段）；
-        /// 其它线（Hint/被切）→ 生长用 _visLen 补间、截断立即生效。</summary>
+        /// <summary>画线（拼件式）：每个格心一个圆片 + 相邻格心一根方条。已铺拼件几何恒定 →
+        /// 扩展/拐弯绝不改动旧件，粗细形状零抖动；拖动中的线再叠一根「线尖」方条+圆片贴手指。</summary>
         void RefreshLines()
         {
             if (_lines == null) return;
@@ -353,34 +344,36 @@ namespace EmojiFlow.Game
             int active = (_hasTip && _gc.Session.IsDragging) ? _gc.Session.ActivePairIndex : -1;
             for (int i = 0; i < _lines.Length; i++)
             {
+                var v = _lines[i];
                 var nodes = grid.Paths[i].Nodes;
-                var lr = _lines[i];
-                if (nodes.Count == 0) { _visLen[i] = 0f; lr.positionCount = 0; continue; }
-
-                int segs = nodes.Count - 1;
-                if (i == active) { _visLen[i] = segs; DrawActiveLine(lr, nodes, i); continue; }
-                if (_visLen[i] > segs) _visLen[i] = segs;   // 回撤/被切：立即截断
-
-                float v = _visLen[i];
-                int whole = Mathf.FloorToInt(v);
-                float frac = v - whole;
-                bool tip = whole < segs && frac > 0.02f;    // 生长中的半段（两格心间插值 → 始终在格心折线上）
-
-                lr.positionCount = whole + 1 + (tip ? 1 : 0);
-                for (int n = 0; n <= whole; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
-                if (tip)
+                v.used = 0;
+                if (nodes.Count > 0)
                 {
-                    Vector3 a = CellCenter(nodes[whole].r, nodes[whole].c);
-                    Vector3 b = CellCenter(nodes[whole + 1].r, nodes[whole + 1].c);
-                    lr.SetPosition(whole + 1, Vector3.Lerp(a, b, frac));
+                    if (i == active) DrawActivePieces(v, nodes, i);
+                    else DrawCommittedPieces(v, nodes, nodes.Count);
                 }
+                for (int k = v.used; k < v.pool.Count; k++)          // 收起多余拼件
+                    if (v.pool[k].gameObject.activeSelf) v.pool[k].gameObject.SetActive(false);
             }
         }
 
-        /// <summary>活动线：线尖是手指的网格投影。手指伸向合法/可切的下一格 → 线尖伸出（最多到边界，
-        /// 越界即由 BoardInput 提交、线尖无缝续上）；手指往回 → 线尖缩进上一段；朝墙/端点 → 停在线头。</summary>
-        void DrawActiveLine(LineRenderer lr, List<RC> nodes, int pair)
+        // 已提交折线的前 count 个节点：每节点一圆片、相邻节点间一方条
+        void DrawCommittedPieces(LineView v, List<RC> nodes, int count)
         {
+            float w = LineFrac * _cellSize;
+            for (int n = 0; n < count; n++)
+            {
+                Vector3 p = CellCenter(nodes[n].r, nodes[n].c);
+                PutDisc(v, p, w);
+                if (n > 0) PutSeg(v, CellCenter(nodes[n - 1].r, nodes[n - 1].c), p, w);
+            }
+        }
+
+        /// <summary>活动线：线尖=手指的网格投影。伸向合法/可切的下一格 → 线尖方条伸出（最多到边界，
+        /// 越界即提交、无缝续上）；手指往回 → 末段方条缩短；朝墙/别人端点 → 停在线头。</summary>
+        void DrawActivePieces(LineView v, List<RC> nodes, int pair)
+        {
+            float w = LineFrac * _cellSize;
             var head = nodes[nodes.Count - 1];
             Vector3 hc = CellCenter(head.r, head.c);
             float dx = _tipWorld.x - hc.x, dy = _tipWorld.y - hc.y;
@@ -398,41 +391,28 @@ namespace EmojiFlow.Game
             int nr = head.r + sr, nc = head.c + sc;
 
             bool towardPrev = nodes.Count >= 2 && nodes[nodes.Count - 2].r == nr && nodes[nodes.Count - 2].c == nc;
-            if (towardPrev)
+            if (towardPrev && along > _cellSize * 0.02f)
             {
-                // 缩回上一段：线尖落在 [上一格心, 线头] 之间 → 少画线头，末点用线尖
-                float t = Mathf.Min(along, _cellSize);
+                // 缩回：画到上一节为止，末段方条从上一节格心指到线尖
+                DrawCommittedPieces(v, nodes, nodes.Count - 1);
+                Vector3 tip = hc + dir * Mathf.Min(along, _cellSize);
+                Vector3 prev = CellCenter(nodes[nodes.Count - 2].r, nodes[nodes.Count - 2].c);
+                PutSeg(v, prev, tip, w);
+                PutDisc(v, tip, w);
+                return;
+            }
+
+            DrawCommittedPieces(v, nodes, nodes.Count);
+            if (!towardPrev)
+            {
+                float t = Mathf.Min(along, TipCap(nr, nc, pair));
                 if (t > _cellSize * 0.02f)
                 {
-                    lr.positionCount = nodes.Count;
-                    for (int n = 0; n < nodes.Count - 1; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
-                    lr.SetPosition(nodes.Count - 1, hc + dir * t);
-                    return;
+                    Vector3 tip = hc + dir * t;   // 线尖：独立方条+圆片，从线头圆片下钻出——旧件完全不动
+                    PutSeg(v, hc, tip, w);
+                    PutDisc(v, tip, w);
                 }
             }
-            else
-            {
-                // 拐弯方向的线尖：等长过线宽一半（藏在圆头帽里的长度）再出现——露头瞬间突出量≈0，
-                // 圆帽平滑过渡成圆角接头，消除「直线变圆角」的闪烁；直行方向仍即时跟手。
-                bool corner = false;
-                if (nodes.Count >= 2)
-                {
-                    var prev = nodes[nodes.Count - 2];
-                    corner = !(head.r - prev.r == sr && head.c - prev.c == sc);
-                }
-                float minT = corner ? LineFrac * _cellSize * 0.55f : _cellSize * 0.02f;
-                float cap = TipCap(nr, nc, pair);
-                float t = Mathf.Min(along, cap);
-                if (t > minT)
-                {
-                    lr.positionCount = nodes.Count + 1;
-                    for (int n = 0; n < nodes.Count; n++) lr.SetPosition(n, CellCenter(nodes[n].r, nodes[n].c));
-                    lr.SetPosition(nodes.Count, hc + dir * t);
-                    return;
-                }
-            }
-            lr.positionCount = nodes.Count;   // 无线尖：完整已提交折线
-            for (int n2 = 0; n2 < nodes.Count; n2++) lr.SetPosition(n2, CellCenter(nodes[n2].r, nodes[n2].c));
         }
 
         // 线尖朝 (r,c) 最多伸多远：合法/可切(别人的线)/可回溯(自己的线) → 到边界(0.5格，越界即提交)；
@@ -447,6 +427,35 @@ namespace EmojiFlow.Game
             return _cellSize * 0.5f;
         }
 
+        // ── 拼件池 ──
+        SpriteRenderer TakePiece(LineView v)
+        {
+            SpriteRenderer sr2;
+            if (v.used < v.pool.Count) { sr2 = v.pool[v.used]; if (!sr2.gameObject.activeSelf) sr2.gameObject.SetActive(true); }
+            else { sr2 = NewSprite(v.root, "piece", RuntimeSprites.Square, 5); v.pool.Add(sr2); }
+            v.used++;
+            sr2.color = v.color;
+            return sr2;
+        }
+
+        void PutDisc(LineView v, Vector3 p, float d)
+        {
+            var sr2 = TakePiece(v);
+            sr2.sprite = RuntimeSprites.Circle;
+            sr2.transform.position = p;
+            sr2.transform.localScale = new Vector3(d, d, 1f);
+        }
+
+        void PutSeg(LineView v, Vector3 a, Vector3 b, float w)
+        {
+            float lx = Mathf.Abs(a.x - b.x), ly = Mathf.Abs(a.y - b.y);
+            if (lx < 0.0001f && ly < 0.0001f) return;
+            var sr2 = TakePiece(v);
+            sr2.sprite = RuntimeSprites.Square;
+            sr2.transform.position = (a + b) * 0.5f;
+            sr2.transform.localScale = lx >= ly ? new Vector3(lx, w, 1f) : new Vector3(w, ly, 1f);
+        }
+
         /// <summary>拖动中每帧由 BoardInput 调用：更新手指世界坐标 → 活动线线尖跟手。</summary>
         public void SetDragTip(Vector3 world)
         {
@@ -456,24 +465,6 @@ namespace EmojiFlow.Game
         }
 
         public void ClearDragTip() { if (!_hasTip) return; _hasTip = false; _tipAxis = -1; RefreshLines(); }
-
-        void Update()
-        {
-            if (_lines == null || _gc.Session.Grid == null) return;
-            var paths = _gc.Session.Grid.Paths;
-            bool any = false;
-            for (int i = 0; i < _lines.Length && i < paths.Count; i++)
-            {
-                int segs = Mathf.Max(0, paths[i].Nodes.Count - 1);
-                if (_visLen[i] < segs)
-                {
-                    float speed = Mathf.Max(GrowSpeed, (segs - _visLen[i]) * 12f);   // 快速拖动/Hint 整条线时追得更快
-                    _visLen[i] = Mathf.Min(segs, _visLen[i] + speed * Time.deltaTime);
-                    any = true;
-                }
-            }
-            if (any) RefreshLines();
-        }
 
         // ── 引导提示：沿正确路线的虚线点 + 滑动的手指 emoji（玩家未画线时循环播放）──
         void BuildHint()
